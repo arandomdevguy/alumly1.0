@@ -1,0 +1,125 @@
+/* ==========================================================================
+   ALUMLY — Design Tokens & Typography
+   ========================================================================== */
+
+@import url("https://fonts.googleapis.com/css2?family=Poppins:wght@200;300;400;500;600;700&display=swap");
+
+@font-face {
+  font-family: "bizantheum";
+  src: url("../../fonts/bizantheum/Bizantheum.otf") format("opentype");
+  font-weight: normal;
+  font-style: normal;
+  font-display: swap;
+}
+
+:root {
+  /* Palette */
+  --color-primary: #14202e;
+  --color-primary-soft: #1b2b3d;
+  --color-primary-transparent: rgba(20, 32, 46, 0.92);
+  --color-secondary: #ffacac;
+  --color-secondary-soft: rgba(255, 172, 172, 0.14);
+  --color-bg: #ededed;
+  --color-surface: #ffffff;
+  --color-white: #ffffff;
+
+  /* Semantic Status */
+  --color-success: #10b981;
+  --color-success-bg: #d1fae5;
+  --color-success-text: #065f46;
+  --color-warning: #d97706;
+  --color-warning-bg: #fef3c7;
+  --color-warning-text: #b45309;
+  --color-danger: #ef4444;
+  --color-danger-bg: #fee2e2;
+  --color-danger-text: #991b1b;
+
+  /* Text */
+  --color-text-primary: #333333;
+  --color-text-secondary: #6e747c;
+  --color-text-tertiary: #a5a7a9;
+  --color-text-light: #d4d9e1;
+  --color-text-lighter: #e7e2db;
+  --color-text-lightest: #f3f0eb;
+  --color-text-muted: #5c646d;
+  --color-text-muted-light: #bbbbbb;
+  --color-text-muted-lighter: #777777;
+
+  /* Borders & Dividers */
+  --color-border: #d8d8d8;
+  --color-border-subtle: rgba(20, 32, 46, 0.14);
+  --color-border-dark: rgba(212, 217, 225, 0.16);
+  --color-border-light: rgba(186, 188, 196, 0.55);
+
+  /* Gradients & Cursor */
+  --color-gradient-start: rgb(157, 167, 165);
+  --color-gradient-end: rgb(121, 124, 124);
+  --color-cursor-bg: rgba(105, 105, 105, 0.35);
+  --color-cursor-dot: #bac4bf;
+
+  /* Spacing */
+  --spacing-xs: 0.4rem;
+  --spacing-sm: 0.8rem;
+  --spacing-md: 1.2rem;
+  --spacing-lg: 1.6rem;
+  --spacing-xl: 2.4rem;
+  --spacing-2xl: 3.2rem;
+  --spacing-3xl: 4rem;
+  --spacing-4xl: 5rem;
+  --spacing-5xl: 7rem;
+  --spacing-6xl: 8rem;
+  --spacing-8xl: 7.5rem;
+
+  /* Typography */
+  --font-display: "bizantheum", Georgia, serif;
+  --font-body: "Poppins", system-ui, -apple-system, sans-serif;
+
+  --font-size-xs: 0.72rem;
+  --font-size-sm: 0.8rem;
+  --font-size-base: 0.84rem;
+  --font-size-md: 0.86rem;
+  --font-size-lg: 0.92rem;
+  --font-size-xl: 0.96rem;
+  --font-size-2xl: 2rem;
+  --font-size-3xl: 2.8rem;
+  --font-size-4xl: 3.2rem;
+  --font-size-hero: clamp(3.2rem, 8.5vw, 7.2rem);
+  --font-size-icon-sm: 0.9rem;
+  --font-size-icon-md: 1rem;
+
+  --font-weight-light: 200;
+  --font-weight-normal: 300;
+  --font-weight-medium: 400;
+  --font-weight-semibold: 500;
+  --font-weight-bold: 600;
+
+  --letter-spacing-tight: 0.06em;
+  --letter-spacing-normal: 0.12em;
+
+  --line-height-tight: 0.65;
+  --line-height-normal: 0.85;
+  --line-height-relaxed: 1.6;
+
+  /* Motion */
+  --ease-out: cubic-bezier(0.22, 1, 0.36, 1);
+  --transition-fast: 0.18s ease;
+  --transition-normal: 0.28s var(--ease-out);
+  --transition-slow: 0.5s var(--ease-out);
+
+  /* Radii */
+  --radius-sm: 2px;
+  --radius-full: 50%;
+
+  /* Z-index */
+  --z-base: 1;
+  --z-dropdown: 2;
+  --z-sticky: 3;
+  --z-nav: 40;
+  --z-modal: 10000;
+  --z-toast: 20000;
+  --z-cursor: 99999;
+
+  /* Layout */
+  --container-max-width: 96rem;
+  --container-padding: clamp(1.25rem, 3.5vw, 3.2rem);
+}

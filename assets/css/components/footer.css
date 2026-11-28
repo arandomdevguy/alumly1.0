@@ -1,0 +1,170 @@
+/* ==========================================================================
+   ALUMLY — Colophon Footer (Shared by Home & Drive)
+   ========================================================================== */
+
+.site-footer {
+  position: relative;
+  background-color: var(--color-primary);
+  color: var(--color-text-lightest);
+  border-top: 1px solid rgba(212, 217, 225, 0.08);
+  overflow: hidden;
+  isolation: isolate;
+}
+
+.site-footer::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: repeating-linear-gradient(
+    -28deg,
+    transparent 0,
+    transparent 48px,
+    rgba(255, 255, 255, 0.012) 48px,
+    rgba(255, 255, 255, 0.012) 96px
+  );
+  pointer-events: none;
+  z-index: 0;
+}
+
+.site-footer__inner {
+  position: relative;
+  z-index: 1;
+  max-width: var(--container-max-width);
+  margin: 0 auto;
+  padding: clamp(2.5rem, 5vh, 3.5rem) var(--container-padding)
+    clamp(1.5rem, 3vh, 2rem);
+  display: flex;
+  flex-direction: column;
+  gap: clamp(1.15rem, 2.5vh, 1.75rem);
+}
+
+.site-footer__meta {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: 1rem;
+  flex-wrap: wrap;
+}
+
+.site-footer__eyebrow,
+.site-footer__place {
+  font-size: 0.72rem;
+  font-weight: var(--font-weight-medium);
+  letter-spacing: 0.14em;
+  text-transform: lowercase;
+  color: var(--color-text-tertiary);
+}
+
+.site-footer__place {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+}
+
+.site-footer__place i {
+  font-size: 0.9rem;
+  color: var(--color-secondary);
+}
+
+.site-footer__stamp {
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+}
+
+.site-footer__brand {
+  display: flex;
+  align-items: center;
+  gap: 0.2em;
+  font-family: var(--font-display);
+  font-size: clamp(1.85rem, 4.5vw, 2.75rem);
+  font-weight: 700;
+  line-height: 0.95;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  color: var(--color-text-light);
+}
+
+.site-footer__leaiiba {
+  height: 0.62em;
+  opacity: 0.6;
+  margin-left: 0.1em;
+}
+
+.site-footer__line {
+  font-size: 0.78rem;
+  font-weight: var(--font-weight-normal);
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--color-text-tertiary);
+  line-height: 1.4;
+}
+
+.site-footer__nav {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.35rem 1.5rem;
+  padding-top: 1rem;
+  border-top: 1px solid rgba(212, 217, 225, 0.1);
+}
+
+.site-footer__nav a,
+.site-footer__social a {
+  font-size: 0.72rem;
+  font-weight: var(--font-weight-medium);
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--color-text-tertiary);
+  transition: color var(--transition-normal);
+}
+
+.site-footer__nav a:hover,
+.site-footer__social a:hover {
+  color: var(--color-secondary);
+}
+
+.site-footer__base {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 1rem;
+  flex-wrap: wrap;
+  padding-top: 0.25rem;
+}
+
+.site-footer__social {
+  display: flex;
+  gap: 1.35rem;
+}
+
+.site-footer__credit {
+  font-size: 0.72rem;
+  color: var(--color-text-muted);
+  letter-spacing: 0.04em;
+}
+
+.site-footer__l7ob {
+  color: var(--color-secondary);
+  font-weight: var(--font-weight-medium);
+}
+
+@media (max-width: 768px) {
+  .site-footer__nav {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 0;
+  }
+
+  .site-footer__nav a {
+    display: inline-flex;
+    align-items: center;
+    min-height: 2.75rem;
+    border-bottom: 1px solid rgba(212, 217, 225, 0.08);
+  }
+
+  .site-footer__base {
+    flex-direction: column;
+    align-items: flex-start;
+    padding-top: 0.5rem;
+  }
+}

@@ -1,0 +1,183 @@
+/* ==========================================================================
+   ALUMLY — Shared Responsive Navbar (Home & Drive)
+   ========================================================================== */
+
+.site-nav {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr);
+  align-items: center;
+  width: 100%;
+  position: relative;
+  z-index: var(--z-nav);
+}
+
+.nav-spacer-left {
+  grid-column: 1;
+}
+
+.signature-link {
+  grid-column: 2;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.signature {
+  width: 4.75rem;
+  height: auto;
+  transition: opacity var(--transition-fast);
+}
+
+.signature-link:hover .signature {
+  opacity: 0.85;
+}
+
+.site-nav__list {
+  grid-column: 3;
+  justify-self: end;
+  display: flex;
+  align-items: center;
+  gap: clamp(0.75rem, 1.5vw, 1.5rem);
+}
+
+.nav-link {
+  white-space: nowrap;
+}
+
+.nav-link a {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.3rem;
+  padding: 0.45rem 0.2rem;
+  color: var(--color-text-lighter);
+  font-weight: var(--font-weight-light);
+  letter-spacing: 0.06em;
+  font-size: var(--font-size-sm);
+  transition: color var(--transition-normal);
+}
+
+.nav-link a:hover,
+.nav-link a.is-active {
+  color: var(--color-secondary);
+}
+
+.nav-link--pill a {
+  padding: 0.42rem 0.9rem;
+  border: 1px solid rgba(255, 172, 172, 0.42);
+  color: var(--color-secondary);
+  font-weight: var(--font-weight-medium);
+}
+
+.nav-link--pill a:hover {
+  background-color: var(--color-secondary);
+  border-color: var(--color-secondary);
+  color: var(--color-primary);
+}
+
+.mobile-menu-toggle {
+  display: none;
+}
+
+/* Intermediate tablet width: shift logo left so links never wrap */
+@media (max-width: 1080px) and (min-width: 769px) {
+  .site-nav {
+    display: flex;
+    justify-content: space-between;
+  }
+
+  .nav-spacer-left {
+    display: none;
+  }
+}
+
+/* Mobile dropdown menu */
+@media (max-width: 768px) {
+  .site-nav {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    min-height: 3.25rem;
+    gap: 1rem;
+  }
+
+  .nav-spacer-left {
+    display: none;
+  }
+
+  .signature {
+    width: 3.85rem;
+  }
+
+  .mobile-menu-toggle {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.45rem;
+    min-width: 5.25rem;
+    min-height: 2.75rem;
+    padding: 0.6rem 0.85rem;
+    border: 1px solid rgba(212, 217, 225, 0.26);
+    background: transparent;
+    color: var(--color-text-light);
+    font: inherit;
+    font-size: var(--font-size-xs);
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+  }
+
+  .mobile-menu-toggle i {
+    font-size: 1.15rem;
+    transition: transform var(--transition-normal);
+  }
+
+  .site-nav.is-open .mobile-menu-toggle i {
+    transform: rotate(90deg);
+  }
+
+  .site-nav__list {
+    position: absolute;
+    top: calc(100% + 0.6rem);
+    right: 0;
+    width: min(17rem, calc(100vw - 2 * var(--container-padding)));
+    flex-direction: column;
+    align-items: stretch;
+    gap: 0;
+    padding: 0.5rem;
+    border: 1px solid var(--color-border-dark);
+    background: rgba(20, 32, 46, 0.98);
+    backdrop-filter: blur(12px);
+    box-shadow: 0 1.25rem 2.5rem rgba(0, 0, 0, 0.38);
+    opacity: 0;
+    visibility: hidden;
+    pointer-events: none;
+    transform: translateY(-0.5rem);
+    transition:
+      opacity var(--transition-normal),
+      transform var(--transition-normal),
+      visibility var(--transition-normal);
+  }
+
+  .site-nav.is-open .site-nav__list {
+    opacity: 1;
+    visibility: visible;
+    pointer-events: auto;
+    transform: translateY(0);
+  }
+
+  .nav-link a {
+    width: 100%;
+    min-height: 2.75rem;
+    padding: 0.75rem 0.85rem;
+    border-bottom: 1px solid rgba(212, 217, 225, 0.08);
+  }
+
+  .nav-link:last-child a {
+    border-bottom: 0;
+  }
+
+  .nav-link--pill a {
+    margin-top: 0.35rem;
+    justify-content: center;
+    border: 1px solid rgba(255, 172, 172, 0.42);
+  }
+}

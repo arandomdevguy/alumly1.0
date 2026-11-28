@@ -1,0 +1,97 @@
+/* ==========================================================================
+   ALUMLY — Unified GPU Custom Cursor
+   ========================================================================== */
+
+html:not(.native-cursor) body,
+html:not(.native-cursor) a,
+html:not(.native-cursor) button,
+html:not(.native-cursor) input,
+html:not(.native-cursor) select,
+html:not(.native-cursor) textarea,
+html:not(.native-cursor) label,
+html:not(.native-cursor) summary,
+html:not(.native-cursor) [role="button"],
+html:not(.native-cursor) .btn,
+html:not(.native-cursor) .more-btn,
+html:not(.native-cursor) .board-card,
+html:not(.native-cursor) .board-swiper,
+html:not(.native-cursor) .asset-card {
+  cursor: none;
+}
+
+.cursor-circle,
+.cursor-point {
+  position: fixed;
+  top: 0;
+  left: 0;
+  margin: 0;
+  border-radius: var(--radius-full);
+  pointer-events: none;
+  z-index: var(--z-cursor);
+  opacity: 0;
+  mix-blend-mode: difference;
+  will-change: transform;
+  transform: translate3d(-100px, -100px, 0) translate(-50%, -50%);
+}
+
+.cursor-circle {
+  width: 2.4rem;
+  height: 2.4rem;
+  background-color: transparent;
+  border: 1px solid var(--color-border-light);
+  transition:
+    width var(--transition-normal),
+    height var(--transition-normal),
+    background-color var(--transition-normal),
+    opacity var(--transition-fast);
+}
+
+.cursor-point {
+  width: 0.24rem;
+  height: 0.24rem;
+  background-color: var(--color-cursor-dot);
+  transition: opacity var(--transition-fast);
+}
+
+.cursor.is-visible {
+  opacity: 1;
+}
+
+.cursor-circle.biggerCursor {
+  width: 3.4rem;
+  height: 3.4rem;
+  background-color: var(--color-cursor-bg);
+}
+
+html.native-cursor body,
+html.native-cursor a,
+html.native-cursor button,
+html.native-cursor input,
+html.native-cursor select,
+html.native-cursor textarea {
+  cursor: auto;
+}
+
+html.native-cursor .cursor {
+  display: none;
+}
+
+@media (hover: none), (pointer: coarse) {
+  body,
+  a,
+  button,
+  input,
+  select,
+  textarea,
+  label,
+  .btn,
+  .more-btn,
+  .board-card,
+  .asset-card {
+    cursor: auto !important;
+  }
+
+  .cursor {
+    display: none !important;
+  }
+}

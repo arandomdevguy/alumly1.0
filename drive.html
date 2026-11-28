@@ -1,46 +1,59 @@
 <!doctype html>
-<html lang="fr" class="h-full" x-data="alumlyApp">
+<html lang="fr" x-data="alumlyApp" @keydown.escape.window="closeAllModals()">
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta
+      name="description"
+      content="Alumly Drive — Annales X, Mines, Centrale, CCINP, retours d'oraux et fiches partagés par les promotions CPGE du LYMED."
+    />
     <title>Alumly Drive — Annales & Ressources LYMED</title>
 
-    <!-- Polices & Icônes -->
+    <!-- Icons -->
     <link
       href="https://unpkg.com/boxicons@2.1.1/css/boxicons.min.css"
       rel="stylesheet"
     />
-    <link rel="stylesheet" href="css/style.css" />
-    <link rel="stylesheet" href="css/drive.css" />
+
+    <!-- Modular Stylesheets -->
+    <link rel="stylesheet" href="assets/css/base/tokens.css" />
+    <link rel="stylesheet" href="assets/css/base/reset.css" />
+    <link rel="stylesheet" href="assets/css/components/cursor.css" />
+    <link rel="stylesheet" href="assets/css/components/buttons.css" />
+    <link rel="stylesheet" href="assets/css/components/navbar.css" />
+    <link rel="stylesheet" href="assets/css/components/contact.css" />
+    <link rel="stylesheet" href="assets/css/components/footer.css" />
+    <link rel="stylesheet" href="assets/css/pages/drive.css" />
   </head>
+
   <body class="drive-body">
-    <!-- Curseur personnalisé Alumly -->
-    <div class="cursor cursor-circle"></div>
-    <div class="cursor cursor-point"></div>
+    <div class="cursor cursor-circle" aria-hidden="true"></div>
+    <div class="cursor cursor-point" aria-hidden="true"></div>
 
     <main>
-      <!-- Showcase Area / Hero (#14202E) -->
+      <!-- Hero Showcase -->
       <section class="showcase-area drive-showcase">
         <div class="container">
-          <!-- Navbar responsive Alumly -->
           <nav
-            class="drive-nav-bar"
+            class="site-nav"
+            aria-label="Primary"
             :class="{ 'is-open': mobileNavOpen }"
             @click.outside="mobileNavOpen = false"
           >
-            <!-- Espace gauche desktop pour équilibrer le centrage du logo -->
-            <div class="nav-spacer-left"></div>
+            <div class="nav-spacer-left" aria-hidden="true"></div>
 
-            <!-- Logo Central : Clic pour retour direct à index.html -->
             <a
               href="index.html"
               class="signature-link getHover"
               title="Retour à l'accueil Alumly"
             >
-              <img src="./img/signature.webp" class="signature" alt="Alumly" />
+              <img
+                src="./assets/img/brand/signature.webp"
+                class="signature"
+                alt="Alumly"
+              />
             </a>
 
-            <!-- Bouton Menu Mobile (Identique à index.html) -->
             <button
               class="mobile-menu-toggle getHover"
               type="button"
@@ -52,62 +65,51 @@
               <i class="bx bx-menu-alt-right" aria-hidden="true"></i>
             </button>
 
-            <!-- Liste de navigation (Desktop aligné à droite / Mobile en dropdown) -->
-            <ul id="primaryNavigation">
+            <ul id="primaryNavigation" class="site-nav__list">
               <li class="nav-link getHover">
-                <a href="index.html#about" @click="mobileNavOpen = false"
-                  >About</a
-                >
+                <a href="index.html#about" @click="mobileNavOpen = false">About</a>
               </li>
               <li class="nav-link getHover">
                 <a
                   href="#assets-archive"
+                  class="is-active"
                   @click="if (currentView !== 'drive') goToDrive(); mobileNavOpen = false;"
-                  >Assets</a
+                  >Archive</a
                 >
               </li>
               <li class="nav-link getHover">
                 <a href="#contact" @click="mobileNavOpen = false">Contact</a>
               </li>
-              <li
-                class="nav-link getHover"
-                x-show="currentUser"
-                style="display: none"
-              >
+              <li class="nav-link getHover" x-show="currentUser" x-cloak>
                 <a
                   href="#"
-                  @click.prevent="isUploadModalOpen = true; mobileNavOpen = false;"
+                  @click.prevent="openUploadModal(); mobileNavOpen = false;"
                   >Déposer</a
                 >
               </li>
 
-              <!-- Auth & Profil -->
+              <!-- Auth Trigger -->
               <li class="nav-link nav-auth-item" x-show="!currentUser">
                 <button
                   type="button"
                   class="btn-auth-trigger getHover"
                   @click.stop="openAuthModal('login'); mobileNavOpen = false;"
                 >
-                  <i class="bx bx-log-in"></i>
+                  <i class="bx bx-log-in" aria-hidden="true"></i>
                   <span>Connexion</span>
                 </button>
               </li>
 
-              <li
-                class="nav-link nav-auth-item"
-                x-show="currentUser"
-                style="display: none"
-              >
+              <!-- Authenticated User Menu -->
+              <li class="nav-link nav-auth-item" x-show="currentUser" x-cloak>
                 <div class="user-menu-dropdown" x-data="{ open: false }">
                   <button
                     @click.stop="open = !open"
                     class="btn-user-profile getHover"
                     type="button"
+                    :aria-expanded="open"
                   >
-                    <span
-                      class="user-name-text"
-                      x-text="currentUser?.name"
-                    ></span>
+                    <span class="user-name-text" x-text="currentUser?.name"></span>
                     <div
                       class="user-avatar-circle"
                       x-text="currentUser?.name?.charAt(0)"
@@ -119,21 +121,11 @@
                     x-cloak
                     @click.outside="open = false"
                     class="user-dropdown-popover"
-                    style="display: none"
                   >
                     <div class="user-dropdown-header">
-                      <p
-                        class="user-popover-name"
-                        x-text="currentUser?.name"
-                      ></p>
-                      <p
-                        class="user-popover-email"
-                        x-text="currentUser?.email"
-                      ></p>
-                      <span
-                        class="user-role-badge"
-                        x-text="currentUser?.role"
-                      ></span>
+                      <p class="user-popover-name" x-text="currentUser?.name"></p>
+                      <p class="user-popover-email" x-text="currentUser?.email"></p>
+                      <span class="user-role-badge" x-text="currentUser?.role"></span>
                     </div>
 
                     <div class="user-dropdown-links">
@@ -142,24 +134,33 @@
                         class="dropdown-item getHover"
                         type="button"
                       >
-                        <i class="bx bx-folder"></i> Toutes les ressources
+                        <span class="dropdown-item__label">
+                          <i class="bx bx-folder" aria-hidden="true"></i>
+                          Toutes les ressources
+                        </span>
                       </button>
+
                       <button
                         @click="showMyResources(); open = false; mobileNavOpen = false;"
                         class="dropdown-item getHover"
                         type="button"
                       >
-                        <i class="bx bx-file"></i> Mes publications
+                        <span class="dropdown-item__label">
+                          <i class="bx bx-file" aria-hidden="true"></i>
+                          Mes publications
+                        </span>
                       </button>
+
                       <template x-if="currentUser?.role === 'admin'">
                         <button
-                          @click="currentView = 'admin'; open = false; mobileNavOpen = false;"
+                          @click="openAdminPanel(); open = false; mobileNavOpen = false;"
                           class="dropdown-item admin-item getHover"
                           type="button"
                         >
-                          <div class="flex-align-center">
-                            <i class="bx bx-shield-quarter"></i> Panel Admin
-                          </div>
+                          <span class="dropdown-item__label">
+                            <i class="bx bx-shield-quarter" aria-hidden="true"></i>
+                            Panel Admin
+                          </span>
                           <span
                             x-show="pendingCount > 0"
                             class="pending-bubble"
@@ -175,7 +176,10 @@
                         class="dropdown-item logout-item getHover"
                         type="button"
                       >
-                        <i class="bx bx-log-out"></i> Déconnexion
+                        <span class="dropdown-item__label">
+                          <i class="bx bx-log-out" aria-hidden="true"></i>
+                          Déconnexion
+                        </span>
                       </button>
                     </div>
                   </div>
@@ -184,9 +188,9 @@
             </ul>
           </nav>
 
-          <!-- Titre & Contenu Hero (Centré sur PC) -->
+          <!-- Hero Center -->
           <div class="drive-hero-center">
-            <p class="comment-hero"># academic archive & past papers</p>
+            <p class="comment-hero"># academic archive · past papers</p>
             <h1 class="big-name getHover">
               Academic <br />
               <span>Assets Drive</span>
@@ -195,38 +199,41 @@
               Annales de l'<strong>X</strong>, des <strong>Mines</strong>, de
               <strong>Centrale</strong> et <strong>CCINP</strong>, retours
               d'oraux commentés et fiches de synthèse partagés par les
-              promotions du LYMED[cite: 3, 4].
+              promotions du LYMED.
             </p>
           </div>
 
-          <!-- Bouton Scroll (Desktop uniquement) -->
           <a href="#assets-archive" class="scroll-indicator getHover">
-            <span class="scroll">Explore</span>
-            <span class="line"></span>
+            <span class="scroll-indicator__label">Explore</span>
+            <span class="scroll-indicator__line" aria-hidden="true"></span>
           </a>
 
-          <!-- Bas du Hero -->
           <div class="bottom-section">
-            <p><i class="bx bx-folder-open"></i> Curated for CPGE LYMED</p>
+            <p>
+              <i class="bx bx-folder-open" aria-hidden="true"></i>
+              Curated for CPGE LYMED
+            </p>
             <ul class="social-media">
               <li>
                 <a
                   href="https://www.instagram.com/alumni_lymed/"
                   target="_blank"
-                  class="getHover"
                   rel="noopener noreferrer"
+                  class="getHover"
+                  aria-label="Alumly on Instagram"
                 >
-                  <i class="bx bxl-instagram"></i>
+                  <i class="bx bxl-instagram" aria-hidden="true"></i>
                 </a>
               </li>
               <li>
                 <a
                   href="https://www.linkedin.com/company/alumly-anciens-du-lymed/"
                   target="_blank"
-                  class="getHover"
                   rel="noopener noreferrer"
+                  class="getHover"
+                  aria-label="Alumly on LinkedIn"
                 >
-                  <i class="bx bxl-linkedin"></i>
+                  <i class="bx bxl-linkedin" aria-hidden="true"></i>
                 </a>
               </li>
             </ul>
@@ -243,11 +250,11 @@
         <div class="container">
           <div class="section-heading">
             <h1>
-              <span class="leaiiba leaiiba--horizontal">
+              <span class="leaiiba leaiiba--horizontal" aria-hidden="true">
                 <span class="circle"><span class="point one"></span></span>
                 <span class="point two"></span>
               </span>
-              The Archive<span class="no9ta"></span>
+              The Archive<span class="no9ta" aria-hidden="true"></span>
             </h1>
           </div>
 
@@ -260,14 +267,13 @@
             x-show="onlyMyPublications"
             x-cloak
             class="active-author-filter-bar"
-            style="display: none"
           >
             <div class="filter-msg">
-              <i class="bx bx-user-check"></i>
+              <i class="bx bx-user-check" aria-hidden="true"></i>
               <span>Affichage de vos publications uniquement</span>
             </div>
             <button
-              @click="onlyMyPublications = false;"
+              @click="onlyMyPublications = false"
               class="btn-clear-author getHover"
               type="button"
             >
@@ -275,15 +281,27 @@
             </button>
           </div>
 
+          <!-- Filter Panel -->
           <div class="drive-filter-wrap">
             <div class="drive-search-box">
-              <i class="bx bx-search"></i>
+              <i class="bx bx-search" aria-hidden="true"></i>
               <input
                 type="text"
                 x-model="searchQuery"
-                placeholder="Rechercher une fiche, un cours (Dunford, Maxwell, Jordan...)"
+                aria-label="Rechercher une ressource"
+                placeholder="Rechercher un titre, un auteur ou un tag (Dunford, Maxwell, Jordan...)"
               />
-              <span class="search-cmd">⌘K</span>
+              <button
+                type="button"
+                x-show="searchQuery"
+                x-cloak
+                @click="searchQuery = ''"
+                class="search-clear-btn getHover"
+                aria-label="Effacer la recherche"
+              >
+                <i class="bx bx-x" aria-hidden="true"></i>
+              </button>
+              <span class="search-cmd" aria-hidden="true">⌘K</span>
             </div>
 
             <div class="filter-pills-row">
@@ -294,7 +312,7 @@
                   :class="selectedMatiere === mat.id ? 'active' : ''"
                   @click="selectedMatiere = mat.id"
                 >
-                  <span x-text="mat.icon"></span>
+                  <span x-text="mat.icon" aria-hidden="true"></span>
                   <span x-text="mat.label"></span>
                   <span
                     class="pill-count"
@@ -306,8 +324,8 @@
 
             <div class="filter-dropdowns-row">
               <div class="filter-select-group">
-                <label>Filière</label>
-                <select x-model="selectedFiliere" class="getHover">
+                <label for="filterFiliere">Filière</label>
+                <select id="filterFiliere" x-model="selectedFiliere" class="getHover">
                   <template x-for="fil in filieres" :key="fil">
                     <option :value="fil" x-text="fil"></option>
                   </template>
@@ -315,8 +333,8 @@
               </div>
 
               <div class="filter-select-group">
-                <label>Format</label>
-                <select x-model="selectedType" class="getHover">
+                <label for="filterType">Format</label>
+                <select id="filterType" x-model="selectedType" class="getHover">
                   <template x-for="t in types" :key="t">
                     <option :value="t" x-text="t"></option>
                   </template>
@@ -328,29 +346,35 @@
                 @click="onlyStarred = !onlyStarred"
                 class="btn-filter-star getHover"
                 :class="onlyStarred ? 'active' : ''"
+                :aria-pressed="onlyStarred"
               >
-                <i class="bx" :class="onlyStarred ? 'bxs-star' : 'bx-star'"></i>
+                <i
+                  class="bx"
+                  :class="onlyStarred ? 'bxs-star' : 'bx-star'"
+                  aria-hidden="true"
+                ></i>
                 <span>Favoris</span>
               </button>
 
-              <div class="filter-select-group sort-group">
-                <label>Trier par</label>
-                <select x-model="sortBy" class="getHover">
+              <div class="filter-select-group">
+                <label for="filterSort">Trier par</label>
+                <select id="filterSort" x-model="sortBy" class="getHover">
                   <option value="stars">Étoiles</option>
                   <option value="downloads">Téléchargements</option>
                   <option value="recent">Plus récents</option>
                 </select>
               </div>
 
-              <div class="view-mode-switchers">
+              <div class="view-mode-switchers" role="group" aria-label="Mode d'affichage">
                 <button
                   type="button"
                   @click="viewMode = 'grid'"
                   class="view-btn getHover"
                   :class="viewMode === 'grid' ? 'active' : ''"
                   title="Affichage Grille"
+                  aria-label="Affichage Grille"
                 >
-                  <i class="bx bx-grid-alt"></i>
+                  <i class="bx bx-grid-alt" aria-hidden="true"></i>
                 </button>
                 <button
                   type="button"
@@ -358,27 +382,50 @@
                   class="view-btn getHover"
                   :class="viewMode === 'list' ? 'active' : ''"
                   title="Affichage Liste"
+                  aria-label="Affichage Liste"
                 >
-                  <i class="bx bx-list-ul"></i>
+                  <i class="bx bx-list-ul" aria-hidden="true"></i>
                 </button>
               </div>
 
-              <span
-                class="results-badge"
-                x-text="filteredResources().length + ' ressource(s)'"
-              ></span>
+              <div class="results-meta-right">
+                <button
+                  type="button"
+                  x-show="hasActiveFilters"
+                  x-cloak
+                  @click="resetFilters()"
+                  class="btn-reset-filters getHover"
+                >
+                  Réinitialiser
+                </button>
+                <span
+                  class="results-badge"
+                  x-text="filteredResources().length + ' ressource(s)'"
+                ></span>
+              </div>
             </div>
           </div>
 
-          <!-- Grille de Cartes -->
-          <div class="assets-grid" x-show="viewMode === 'grid'">
+          <!-- Loading Skeletons -->
+          <div class="assets-grid" x-show="isLoadingResources">
+            <div class="asset-card asset-card--skeleton" aria-hidden="true"></div>
+            <div class="asset-card asset-card--skeleton" aria-hidden="true"></div>
+            <div class="asset-card asset-card--skeleton" aria-hidden="true"></div>
+          </div>
+
+          <!-- Grid View -->
+          <div
+            class="assets-grid"
+            x-show="!isLoadingResources && viewMode === 'grid' && filteredResources().length > 0"
+            x-cloak
+          >
             <template x-for="item in filteredResources()" :key="item.id">
               <article class="asset-card getHover">
                 <div>
                   <div class="asset-card-top">
                     <span
                       class="asset-tag"
-                      x-text="item.filiere + ' • ' + getMatiereLabel(item.matiere)"
+                      x-text="item.filiere + ' · ' + getMatiereLabel(item.matiere)"
                     ></span>
                     <span class="asset-type-badge" x-text="item.type"></span>
                   </div>
@@ -404,8 +451,8 @@
                       x-text="'Par ' + item.author + ' (' + (item.year || '2026') + ')'"
                     ></span>
                     <div class="meta-stats-row">
-                      <span class="downloads-stat">
-                        <i class="bx bx-download"></i>
+                      <span class="downloads-stat" title="Téléchargements">
+                        <i class="bx bx-download" aria-hidden="true"></i>
                         <span x-text="item.downloads || 0"></span>
                       </span>
                       <button
@@ -413,38 +460,38 @@
                         @click="toggleStar(item)"
                         class="btn-card-star getHover"
                         :class="item.isStarred ? 'starred' : ''"
+                        :aria-pressed="item.isStarred"
                       >
                         <i
                           class="bx"
                           :class="item.isStarred ? 'bxs-star' : 'bx-star'"
+                          aria-hidden="true"
                         ></i>
                         <span x-text="item.stars || 0"></span>
                       </button>
                     </div>
                   </div>
 
-                  <div class="asset-actions">
-                    <a
-                      :href="item.file_url"
-                      target="_blank"
-                      @click="triggerDownload(item)"
-                      class="btn-card-action btn-download getHover"
-                    >
-                      <span>Consulter / Télécharger</span>
-                      <i class="bx bx-link-external"></i>
-                    </a>
-                  </div>
+                  <a
+                    :href="item.file_url"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    @click="triggerDownload(item)"
+                    class="btn-card-action btn-download getHover"
+                  >
+                    <span>Consulter / Télécharger</span>
+                    <i class="bx bx-link-external" aria-hidden="true"></i>
+                  </a>
                 </div>
               </article>
             </template>
           </div>
 
-          <!-- Vue Tableau -->
+          <!-- Table View -->
           <div
             class="table-container"
-            x-show="viewMode === 'list'"
+            x-show="!isLoadingResources && viewMode === 'list' && filteredResources().length > 0"
             x-cloak
-            style="display: none"
           >
             <table class="drive-table">
               <thead>
@@ -483,6 +530,7 @@
                         <i
                           class="bx"
                           :class="item.isStarred ? 'bxs-star' : 'bx-star'"
+                          aria-hidden="true"
                         ></i>
                         <span x-text="item.stars || 0"></span>
                       </button>
@@ -492,10 +540,12 @@
                       <a
                         :href="item.file_url"
                         target="_blank"
+                        rel="noopener noreferrer"
                         @click="triggerDownload(item)"
                         class="table-action-icon getHover"
+                        aria-label="Télécharger le document"
                       >
-                        <i class="bx bx-download"></i>
+                        <i class="bx bx-download" aria-hidden="true"></i>
                       </a>
                     </td>
                   </tr>
@@ -504,48 +554,55 @@
             </table>
           </div>
 
+          <!-- Empty State -->
           <div
-            x-show="filteredResources().length === 0"
+            x-show="!isLoadingResources && filteredResources().length === 0"
             x-cloak
             class="empty-results-box"
-            style="display: none"
           >
-            <i class="bx bx-folder-minus"></i>
+            <i class="bx bx-folder-minus" aria-hidden="true"></i>
             <h4>Aucune ressource trouvée</h4>
             <p>
               Modifiez vos filtres ou soyez le premier à publier un document
               pour ce chapitre.
             </p>
+            <button
+              type="button"
+              x-show="hasActiveFilters"
+              @click="resetFilters()"
+              class="btn btn-light getHover"
+            >
+              Réinitialiser les filtres
+            </button>
           </div>
 
-          <!-- Appel à inscription (Contraste blanc éclatant) -->
+          <!-- Student Register Banner -->
           <div x-show="!currentUser" class="student-register-banner">
             <div class="banner-inner">
               <span class="banner-tag">Accès vérifié LYMED</span>
               <h3>Étudiant ou Alumni du LyMed ?</h3>
               <p>
                 Créez votre compte pour déposer vos documents, marquer vos
-                favoris et accéder à l'ensemble des annales résolues.
+                favoris et contribuer à la bibliothèque des promotions.
               </p>
               <button
                 type="button"
                 @click.stop="openAuthModal('register')"
-                class="btn btn-primary getHover"
+                class="btn btn-accent getHover"
               >
                 Demander mon accès
-                <i class="bx bx-right-arrow-alt"></i>
+                <i class="bx bx-right-arrow-alt" aria-hidden="true"></i>
               </button>
             </div>
           </div>
         </div>
       </section>
 
-      <!-- SECTION 2 : VUE PANEL ADMIN -->
+      <!-- SECTION 2 : ADMIN PANEL -->
       <section
         class="admin-panel-section"
         x-show="currentView === 'admin'"
         x-cloak
-        style="display: none"
       >
         <div class="container">
           <div class="admin-header-row">
@@ -558,7 +615,8 @@
               @click="goToDrive()"
               class="btn btn-light getHover"
             >
-              <i class="bx bx-arrow-back"></i> Revenir au Drive
+              <i class="bx bx-arrow-back" aria-hidden="true"></i>
+              Revenir au Drive
             </button>
           </div>
 
@@ -596,13 +654,18 @@
                 </tr>
               </thead>
               <tbody>
+                <template x-if="registrationRequests.length === 0">
+                  <tr>
+                    <td colspan="6" style="text-align: center; padding: 2.5rem;">
+                      Aucune demande d'inscription pour le moment.
+                    </td>
+                  </tr>
+                </template>
+
                 <template x-for="req in registrationRequests" :key="req.id">
                   <tr>
                     <td>
-                      <strong
-                        class="table-title"
-                        x-text="req.full_name"
-                      ></strong>
+                      <strong class="table-title" x-text="req.full_name"></strong>
                       <span class="table-sub" x-text="req.email"></span>
                     </td>
                     <td>
@@ -621,7 +684,7 @@
                         @click="previewProof(req)"
                         class="btn-view-proof getHover"
                       >
-                        <i class="bx bx-file"></i> Voir
+                        <i class="bx bx-file" aria-hidden="true"></i> Voir
                       </button>
                     </td>
                     <td>
@@ -640,17 +703,28 @@
                           type="button"
                           @click="approveRequest(req)"
                           class="btn-approve getHover"
-                          title="Valider le compte"
+                          :disabled="isLoading"
+                          :title="confirmingRequestId === req.id ? 'Cliquer pour confirmer la création' : 'Valider le compte'"
                         >
-                          <i class="bx bx-check"></i>
+                          <i class="bx bx-check" aria-hidden="true"></i>
+                          <span x-show="confirmingRequestId === req.id">Confirmer</span>
                         </button>
                         <button
                           type="button"
+                          x-show="confirmingRequestId === req.id"
+                          @click="confirmingRequestId = null"
+                          class="btn-view-proof getHover"
+                        >
+                          Annuler
+                        </button>
+                        <button
+                          type="button"
+                          x-show="confirmingRequestId !== req.id"
                           @click="rejectRequest(req)"
                           class="btn-reject getHover"
                           title="Refuser la demande"
                         >
-                          <i class="bx bx-x"></i>
+                          <i class="bx bx-x" aria-hidden="true"></i>
                         </button>
                       </div>
                       <span
@@ -667,7 +741,7 @@
         </div>
       </section>
 
-      <!-- SECTION 3 : CONTACT US -->
+      <!-- SECTION 3 : SHARED CONTACT SECTION -->
       <section
         class="contact light"
         id="contact"
@@ -675,24 +749,25 @@
       >
         <div class="container">
           <div class="contact-intro">
-            <p class="contact-eyebrow"><span>04</span> Contact • Alumly</p>
+            <p class="contact-eyebrow"><span>04</span> Contact · Alumly</p>
             <div class="section-heading">
               <h1>
                 Contact
-                <span
-                  >Us<img
+                <span>
+                  Us<img
                     class="leaiiba-img leaiiba-img--after"
-                    src="./img/leaiiba-light.png?v=56"
+                    src="./assets/img/brand/leaiiba-light.png"
                     alt=""
                     width="176"
                     height="296"
                     aria-hidden="true"
-                /></span>
+                  />
+                </span>
               </h1>
             </div>
             <p class="section-description">
               Have an idea, a question, or something worth sharing? Leave us a
-              note and a member of the board will get back to you[cite: 5].
+              note and a member of the board will get back to you.
             </p>
             <dl class="contact-meta">
               <div>
@@ -701,20 +776,22 @@
               </div>
               <div>
                 <dt>Community</dt>
-                <dd>Alumni • Students • Partners</dd>
+                <dd>Alumni · Students · Partners</dd>
               </div>
             </dl>
           </div>
-          <form class="contact-form" action="index.html" method="post">
+
+          <form class="contact-form" novalidate>
             <div class="contact-form__header">
               <p>Send a note</p>
-              <span>01 / Message</span>
+              <span>01—04 · Message</span>
             </div>
+
             <div class="inputs-wrapper">
               <div class="input-wrap" data-field="01">
-                <label for="contactFirstName"
-                  >First name <span aria-hidden="true">• Required</span></label
-                >
+                <label for="contactFirstName">
+                  First name <span aria-hidden="true">· Required</span>
+                </label>
                 <input
                   id="contactFirstName"
                   class="contact-input"
@@ -725,10 +802,11 @@
                   placeholder="Your first name"
                 />
               </div>
+
               <div class="input-wrap" data-field="02">
-                <label for="contactLastName"
-                  >Last name <span aria-hidden="true">• Required</span></label
-                >
+                <label for="contactLastName">
+                  Last name <span aria-hidden="true">· Required</span>
+                </label>
                 <input
                   id="contactLastName"
                   class="contact-input"
@@ -739,11 +817,11 @@
                   placeholder="Your last name"
                 />
               </div>
+
               <div class="input-wrap w-100" data-field="03">
-                <label for="contactEmail"
-                  >Email address
-                  <span aria-hidden="true">• Required</span></label
-                >
+                <label for="contactEmail">
+                  Email address <span aria-hidden="true">· Required</span>
+                </label>
                 <input
                   id="contactEmail"
                   class="contact-input"
@@ -754,10 +832,11 @@
                   placeholder="you@example.com"
                 />
               </div>
+
               <div class="input-wrap textarea w-100" data-field="04">
-                <label for="contactMessage"
-                  >Your message <span>• Optional</span></label
-                >
+                <label for="contactMessage">
+                  Your message <span>· Optional</span>
+                </label>
                 <textarea
                   id="contactMessage"
                   class="contact-input"
@@ -767,6 +846,7 @@
                 ></textarea>
               </div>
             </div>
+
             <div class="submit-wrap">
               <p>We will reply to the email above.</p>
               <button type="submit" class="btn contact-send getHover">
@@ -782,12 +862,13 @@
     <!-- MODAL : AUTHENTIFICATION -->
     <div
       class="drive-modal"
-      :class="isAuthModalOpen ? 'is-open' : ''"
+      role="dialog"
+      aria-modal="true"
+      aria-label="Authentification Alumly Drive"
       x-show="isAuthModalOpen"
       x-cloak
       x-transition.opacity
       @click.self="isAuthModalOpen = false"
-      style="display: none"
     >
       <div class="drive-modal-card auth-modal-card">
         <div class="modal-header">
@@ -812,41 +893,42 @@
           <button
             type="button"
             class="modal-close getHover"
+            aria-label="Fermer la fenêtre"
             @click="isAuthModalOpen = false"
           >
             &times;
           </button>
         </div>
 
+        <!-- Login Form -->
         <form
           x-show="authTab === 'login'"
           @submit.prevent="handleLogin()"
           class="modal-form-body"
         >
-          <div
-            x-show="loginError"
-            class="auth-error-box"
-            x-text="loginError"
-            style="display: none"
-          ></div>
+          <div x-show="loginError" x-cloak class="auth-error-box" x-text="loginError"></div>
 
           <div class="form-group-item">
-            <label>Email</label>
+            <label for="loginEmail">Email</label>
             <input
+              id="loginEmail"
               type="email"
               x-model="loginEmail"
               required
+              autocomplete="email"
               placeholder="nom@alumni.lymed.ma"
               class="drive-styled-input"
             />
           </div>
 
           <div class="form-group-item">
-            <label>Mot de passe</label>
+            <label for="loginPassword">Mot de passe</label>
             <input
+              id="loginPassword"
               type="password"
               x-model="loginPassword"
               required
+              autocomplete="current-password"
               placeholder="••••••••"
               class="drive-styled-input"
             />
@@ -854,7 +936,7 @@
 
           <button
             type="submit"
-            class="btn btn-primary w-full submit-cta getHover"
+            class="btn btn-accent w-full submit-cta getHover"
             :disabled="isLoading"
           >
             <span x-show="!isLoading">Se connecter</span>
@@ -862,17 +944,21 @@
           </button>
         </form>
 
+        <!-- Register Form -->
         <form
           x-show="authTab === 'register'"
+          x-cloak
           @submit.prevent="submitRegistrationRequest($event)"
           class="modal-form-body"
-          style="display: none"
         >
           <template x-if="!registerSubmitted">
             <div class="register-inputs-stack">
+              <div x-show="regError" x-cloak class="auth-error-box" x-text="regError"></div>
+
               <div class="form-group-item">
-                <label>Nom complet</label>
+                <label for="regName">Nom complet</label>
                 <input
+                  id="regName"
                   type="text"
                   x-model="regForm.name"
                   required
@@ -882,8 +968,9 @@
               </div>
 
               <div class="form-group-item">
-                <label>Email académique ou personnel</label>
+                <label for="regEmail">Email académique ou personnel</label>
                 <input
+                  id="regEmail"
                   type="email"
                   x-model="regForm.email"
                   required
@@ -893,8 +980,9 @@
               </div>
 
               <div class="form-group-item">
-                <label>Mot de passe (min. 6 caractères)</label>
+                <label for="regPassword">Mot de passe (min. 6 caractères)</label>
                 <input
+                  id="regPassword"
                   type="password"
                   x-model="regForm.password"
                   required
@@ -906,8 +994,8 @@
 
               <div class="form-row-dual">
                 <div class="form-group-item">
-                  <label>Filière</label>
-                  <select x-model="regForm.filiere" class="drive-styled-input">
+                  <label for="regFiliere">Filière</label>
+                  <select id="regFiliere" x-model="regForm.filiere" class="drive-styled-input">
                     <option>MPSI / MP</option>
                     <option>MP2I / MPI</option>
                     <option>PCSI / PC</option>
@@ -915,11 +1003,14 @@
                   </select>
                 </div>
                 <div class="form-group-item">
-                  <label>Promo (Année d'intégration)</label>
+                  <label for="regPromo">Promo</label>
                   <input
+                    id="regPromo"
                     type="number"
                     x-model="regForm.promo"
                     required
+                    min="2015"
+                    max="2035"
                     placeholder="2026"
                     class="drive-styled-input"
                   />
@@ -927,10 +1018,9 @@
               </div>
 
               <div class="form-group-item">
-                <label
-                  >Certificat de scolarité ou justificatif (PDF / Image)</label
-                >
+                <label for="regProof">Certificat de scolarité ou justificatif (PDF / Image)</label>
                 <input
+                  id="regProof"
                   type="file"
                   required
                   accept=".pdf,image/*"
@@ -940,7 +1030,7 @@
 
               <button
                 type="submit"
-                class="btn btn-primary w-full submit-cta getHover"
+                class="btn btn-accent w-full submit-cta getHover"
                 :disabled="isLoading"
               >
                 <span x-show="!isLoading">Envoyer la demande</span>
@@ -952,18 +1042,17 @@
           <template x-if="registerSubmitted">
             <div class="register-success-state">
               <div class="success-icon-badge">
-                <i class="bx bx-check"></i>
+                <i class="bx bx-check" aria-hidden="true"></i>
               </div>
               <h4>Demande enregistrée</h4>
               <p>
                 Votre justificatif a bien été transmis. Dès sa validation par le
-                bureau Alumly, vous recevrez un email et pourrez vous connecter
-                immédiatement[cite: 4].
+                bureau Alumly, vous pourrez vous connecter immédiatement.
               </p>
               <button
                 type="button"
                 @click="registerSubmitted = false; authTab = 'login';"
-                class="btn btn-primary getHover"
+                class="btn btn-accent getHover"
               >
                 Revenir à la connexion
               </button>
@@ -976,12 +1065,13 @@
     <!-- MODAL : DÉPÔT DE RESSOURCE -->
     <div
       class="drive-modal"
-      :class="isUploadModalOpen ? 'is-open' : ''"
+      role="dialog"
+      aria-modal="true"
+      aria-label="Déposer une ressource"
       x-show="isUploadModalOpen"
       x-cloak
       x-transition.opacity
       @click.self="isUploadModalOpen = false"
-      style="display: none"
     >
       <div class="drive-modal-card">
         <div class="modal-header">
@@ -992,6 +1082,7 @@
           <button
             type="button"
             class="modal-close getHover"
+            aria-label="Fermer la fenêtre"
             @click="isUploadModalOpen = false"
           >
             &times;
@@ -1002,9 +1093,12 @@
           @submit.prevent="handleUploadResource($event)"
           class="modal-form-body"
         >
+          <div x-show="uploadError" x-cloak class="auth-error-box" x-text="uploadError"></div>
+
           <div class="form-group-item">
-            <label>Titre du document *</label>
+            <label for="uploadTitle">Titre du document *</label>
             <input
+              id="uploadTitle"
               type="text"
               x-model="newResource.title"
               required
@@ -1014,8 +1108,9 @@
           </div>
 
           <div class="form-group-item">
-            <label>Description & Détails de l'épreuve</label>
+            <label for="uploadDesc">Description & Détails de l'épreuve</label>
             <textarea
+              id="uploadDesc"
               x-model="newResource.description"
               rows="2"
               placeholder="Questions posées, examinateur, concours ciblé..."
@@ -1025,8 +1120,8 @@
 
           <div class="form-row-dual">
             <div class="form-group-item">
-              <label>Matière *</label>
-              <select x-model="newResource.matiere" class="drive-styled-input">
+              <label for="uploadMatiere">Matière *</label>
+              <select id="uploadMatiere" x-model="newResource.matiere" class="drive-styled-input">
                 <option value="maths">Mathématiques</option>
                 <option value="physique">Physique & Chimie</option>
                 <option value="info">Informatique</option>
@@ -1035,8 +1130,8 @@
               </select>
             </div>
             <div class="form-group-item">
-              <label>Format *</label>
-              <select x-model="newResource.type" class="drive-styled-input">
+              <label for="uploadFormat">Format *</label>
+              <select id="uploadFormat" x-model="newResource.type" class="drive-styled-input">
                 <option>Fiches</option>
                 <option>DS / Concours</option>
                 <option>Cours</option>
@@ -1047,8 +1142,8 @@
 
           <div class="form-row-dual">
             <div class="form-group-item">
-              <label>Filière ciblée</label>
-              <select x-model="newResource.filiere" class="drive-styled-input">
+              <label for="uploadFiliere">Filière ciblée</label>
+              <select id="uploadFiliere" x-model="newResource.filiere" class="drive-styled-input">
                 <option>MPSI / MP</option>
                 <option>MP2I / MPI</option>
                 <option>PCSI / PC</option>
@@ -1057,8 +1152,9 @@
               </select>
             </div>
             <div class="form-group-item">
-              <label>Tags (séparés par des virgules)</label>
+              <label for="uploadTags">Tags (séparés par des virgules)</label>
               <input
+                id="uploadTags"
                 type="text"
                 x-model="newResource.tags"
                 placeholder="Dunford, X-ENS, Dualité"
@@ -1068,8 +1164,9 @@
           </div>
 
           <div class="form-group-item">
-            <label>Fichier PDF *</label>
+            <label for="uploadFile">Fichier PDF *</label>
             <input
+              id="uploadFile"
               type="file"
               required
               accept=".pdf"
@@ -1081,13 +1178,13 @@
             <button
               type="button"
               @click="isUploadModalOpen = false"
-              class="btn btn-light getHover"
+              class="btn btn-ghost-dark getHover"
             >
               Annuler
             </button>
             <button
               type="submit"
-              class="btn btn-primary getHover"
+              class="btn btn-accent getHover"
               :disabled="isLoading"
             >
               <span x-show="!isLoading">Téléverser & Publier</span>
@@ -1099,22 +1196,29 @@
     </div>
 
     <!-- Toast Notification -->
-    <div class="toast-popup" id="toastNotice">Action effectuée avec succès</div>
+    <div
+      class="toast-popup"
+      id="toastNotice"
+      role="status"
+      aria-live="polite"
+    ></div>
 
-    <!-- Footer Alumly (#14202E) -->
+    <!-- Footer -->
     <footer class="site-footer" aria-labelledby="footer-brand">
       <div class="site-footer__inner">
         <div class="site-footer__meta">
-          <p class="site-footer__eyebrow"># alumly • depuis 2023</p>
+          <p class="site-footer__eyebrow"># alumly · depuis 2023</p>
           <p class="site-footer__place">
-            <i class="bx bx-map" aria-hidden="true"></i> Martil, Maroc[cite: 3]
+            <i class="bx bx-map" aria-hidden="true"></i>
+            Martil, Maroc
           </p>
         </div>
+
         <div class="site-footer__stamp">
           <h2 id="footer-brand" class="site-footer__brand">
             Alumly<img
               class="leaiiba-img leaiiba-img--after site-footer__leaiiba"
-              src="./img/leaiiba-light.png?v=56"
+              src="./assets/img/brand/leaiiba-light.png"
               alt=""
               width="176"
               height="296"
@@ -1123,13 +1227,15 @@
           </h2>
           <p class="site-footer__line">Aujourd'hui pour demain</p>
         </div>
+
         <nav class="site-footer__nav" aria-label="Footer">
           <a href="index.html#about" class="getHover">About</a>
           <a href="index.html#mission" class="getHover">Mission</a>
           <a href="index.html#board" class="getHover">Board</a>
-          <a href="index.html#cta" class="getHover">Assets</a>
+          <a href="#assets-archive" class="getHover">Archive</a>
           <a href="#contact" class="getHover">Contact</a>
         </nav>
+
         <div class="site-footer__base">
           <div class="site-footer__social">
             <a
@@ -1148,17 +1254,22 @@
             >
           </div>
           <p class="site-footer__credit">
-            Made with <span class="site-footer__l7ob">l7ob</span> • 2026
-            Alumly[cite: 3]
+            Made with <span class="site-footer__l7ob">l7ob</span> · © 2026
+            Alumly
           </p>
         </div>
       </div>
     </footer>
-    <!-- Supabase, GSAP & Alpine.js -->
+
+    <!-- Vendor & Modular Scripts -->
     <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
     <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
     <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js"></script>
-    <script src="js/drive.js"></script>
+    <script src="assets/js/config.js"></script>
+    <script src="assets/js/core/cursor.js"></script>
+    <script src="assets/js/core/contact.js"></script>
+    <script src="assets/js/core/footer.js"></script>
+    <script src="assets/js/pages/drive.js"></script>
     <script
       defer
       src="https://cdn.jsdelivr.net/npm/alpinejs@3.x.x/dist/cdn.min.js"

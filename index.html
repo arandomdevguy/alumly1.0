@@ -3,7 +3,13 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>Alumly Website</title>
+    <meta
+      name="description"
+      content="Alumly — Alumni Association of Lycée Méditerranéen (LYMED) in Martil, Morocco. Mentoring, network, and CPGE academic archives."
+    />
+    <title>Alumly — LYMED Alumni Association</title>
+
+    <!-- Icons & Vendor CSS -->
     <link
       href="https://unpkg.com/boxicons@2.1.1/css/boxicons.min.css"
       rel="stylesheet"
@@ -12,22 +18,37 @@
       rel="stylesheet"
       href="https://cdn.jsdelivr.net/npm/swiper@11/swiper-bundle.min.css"
     />
-    <link rel="stylesheet" href="css/style.css?v=94" />
+
+    <!-- Modular Stylesheets -->
+    <link rel="stylesheet" href="assets/css/base/tokens.css" />
+    <link rel="stylesheet" href="assets/css/base/reset.css" />
+    <link rel="stylesheet" href="assets/css/components/cursor.css" />
+    <link rel="stylesheet" href="assets/css/components/buttons.css" />
+    <link rel="stylesheet" href="assets/css/components/navbar.css" />
+    <link rel="stylesheet" href="assets/css/components/contact.css" />
+    <link rel="stylesheet" href="assets/css/components/footer.css" />
+    <link rel="stylesheet" href="assets/css/pages/home.css" />
   </head>
 
   <body>
-    <div class="cursor cursor-circle"></div>
-    <div class="cursor cursor-point"></div>
+    <div class="cursor cursor-circle" aria-hidden="true"></div>
+    <div class="cursor cursor-point" aria-hidden="true"></div>
 
     <main>
+      <!-- Hero Showcase -->
       <section class="showcase-area">
         <div class="container">
-          <nav class="hide">
-            <img
-              src="./img/signature.webp"
-              class="signature getHover"
-              alt="Alumly"
-            />
+          <nav class="site-nav hide" aria-label="Primary">
+            <div class="nav-spacer-left" aria-hidden="true"></div>
+
+            <a href="#" class="signature-link getHover" aria-label="Alumly Home">
+              <img
+                src="./assets/img/brand/signature.webp"
+                class="signature"
+                alt="Alumly"
+              />
+            </a>
+
             <button
               class="mobile-menu-toggle getHover"
               type="button"
@@ -37,22 +58,29 @@
               <span>Menu</span>
               <i class="bx bx-menu-alt-right" aria-hidden="true"></i>
             </button>
-            <ul id="primaryNavigation">
+
+            <ul id="primaryNavigation" class="site-nav__list">
               <li class="nav-link getHover">
                 <a href="#about">About</a>
               </li>
               <li class="nav-link getHover">
-                <a href="#cta">Assets</a>
+                <a href="#board">Board</a>
               </li>
               <li class="nav-link getHover">
                 <a href="#contact">Contact</a>
+              </li>
+              <li class="nav-link nav-link--pill getHover">
+                <a href="drive.html">
+                  <span>Drive</span>
+                  <i class="bx bx-right-arrow-alt" aria-hidden="true"></i>
+                </a>
               </li>
             </ul>
           </nav>
 
           <p class="mobile-hero-eyebrow hide">LYMED · MARTIL</p>
 
-          <div class="image-wrap getHover"></div>
+          <div class="image-wrap getHover" aria-hidden="true"></div>
 
           <h1 class="big-name getHover">
             Alumni <br />
@@ -61,34 +89,40 @@
 
           <div class="mobile-hero-actions hide">
             <a href="#about" class="getHover">Discover Alumly</a>
-            <a href="#cta" class="getHover">
-              Explore assets
+            <a href="drive.html" class="getHover">
+              Open Drive
               <i class="bx bx-right-arrow-alt" aria-hidden="true"></i>
             </a>
           </div>
 
-          <span class="scroll hide">Scroll</span>
-          <span class="line hide"> </span>
+          <a href="#about" class="hero-scroll hide getHover" aria-label="Scroll to About section">
+            <span class="hero-scroll__label">Scroll</span>
+            <span class="hero-scroll__line" aria-hidden="true"></span>
+          </a>
 
           <div class="bottom-section hide">
-            <p><i class="bx bx-map"></i> Located in Martil</p>
+            <p><i class="bx bx-map" aria-hidden="true"></i> Located in Martil</p>
             <ul class="social-media">
               <li>
                 <a
                   href="https://www.instagram.com/alumni_lymed/"
                   target="_blank"
+                  rel="noopener noreferrer"
                   class="getHover"
+                  aria-label="Alumly on Instagram"
                 >
-                  <i class="bx bxl-instagram"></i>
+                  <i class="bx bxl-instagram" aria-hidden="true"></i>
                 </a>
               </li>
               <li>
                 <a
                   href="https://www.linkedin.com/company/alumly-anciens-du-lymed/"
                   target="_blank"
+                  rel="noopener noreferrer"
                   class="getHover"
+                  aria-label="Alumly on LinkedIn"
                 >
-                  <i class="bx bxl-linkedin"></i>
+                  <i class="bx bxl-linkedin" aria-hidden="true"></i>
                 </a>
               </li>
             </ul>
@@ -96,6 +130,7 @@
         </div>
       </section>
 
+      <!-- About Section -->
       <section class="about" id="about">
         <div class="container">
           <h6 class="comment"># from the best alumni</h6>
@@ -105,7 +140,7 @@
               <h1>Alumni</h1>
               <h1>
                 Network
-                <span class="leaiiba">
+                <span class="leaiiba" aria-hidden="true">
                   <span class="circle">
                     <span class="point one"></span>
                   </span>
@@ -113,22 +148,35 @@
                 </span>
               </h1>
             </div>
+
             <div class="main-picture-grid">
               <div class="main-grid-content">
                 <a href="#board" class="more-btn more-btn--desktop getHover">
-                  Meet the board <img src="./img/arrow.webp" alt="" />
+                  Meet the board
+                  <img src="./assets/img/brand/arrow.webp" alt="" aria-hidden="true" />
                 </a>
-                <img class="about0" src="./img/about.webp" />
+                <img
+                  class="about0"
+                  src="./assets/img/campus/about.webp"
+                  alt="LYMED alumni gathering outdoors"
+                  loading="lazy"
+                />
               </div>
-              <div class="about2"></div>
-              <img src="./img/about3.webp" class="about3" />
-              <div class="about4"></div>
+              <div class="about2" aria-hidden="true"></div>
+              <img
+                src="./assets/img/campus/about3.webp"
+                class="about3"
+                alt="LYMED classroom interior"
+                loading="lazy"
+              />
+              <div class="about4" aria-hidden="true"></div>
             </div>
+
             <div class="title-grid title-grid--two">
               <h3>A bit</h3>
               <h3>
                 about us
-                <span class="leaiiba">
+                <span class="leaiiba" aria-hidden="true">
                   <span class="circle">
                     <span class="point one"></span>
                   </span>
@@ -136,6 +184,7 @@
                 </span>
               </h3>
             </div>
+
             <div class="about-text">
               <div class="text-wrapper">
                 <h5 class="label text-white">First One</h5>
@@ -148,27 +197,32 @@
                 </p>
               </div>
             </div>
+
             <a href="#board" class="more-btn more-btn--mobile getHover">
-              Meet the board <img src="./img/arrow.webp" alt="" />
+              Meet the board
+              <img src="./assets/img/brand/arrow.webp" alt="" aria-hidden="true" />
             </a>
           </div>
         </div>
       </section>
 
+      <!-- Mission Section -->
       <section class="mission" id="mission">
         <div class="container">
           <div class="section-heading">
             <h1>
-              <span class="leaiiba leaiiba--horizontal">
+              <span class="leaiiba leaiiba--horizontal" aria-hidden="true">
                 <span class="circle">
                   <span class="point one"></span>
                 </span>
-                <span class="point two"></span> </span
-              >Our Mission<span class="no9ta"></span>
+                <span class="point two"></span>
+              </span>
+              Our Mission<span class="no9ta" aria-hidden="true"></span>
             </h1>
           </div>
+
           <div class="mission-grid">
-            <div class="card">
+            <article class="card">
               <div class="card-heading">
                 <h3>0<span>1</span></h3>
                 <h5>Support</h5>
@@ -177,18 +231,20 @@
                 Current students in their preparation by providing academic and
                 moral support, guidance, motivation and mentorship.
               </p>
-            </div>
-            <div class="card">
+            </article>
+
+            <article class="card">
               <div class="card-heading">
                 <h3>0<span>2</span></h3>
                 <h5>Maintain</h5>
               </div>
               <p class="card-desc">
-                The strong bonds between the alumni, and develop a symbiotical,
+                The strong bonds between alumni, and develop a symbiotic,
                 dynamic, evolving, inclusive, and supportive network.
               </p>
-            </div>
-            <div class="card">
+            </article>
+
+            <article class="card">
               <div class="card-heading">
                 <h3>0<span>3</span></h3>
                 <h5>Collaborate</h5>
@@ -197,11 +253,12 @@
                 On various projects and events that unite, inspire, empower,
                 engage, and strengthen the Lymed community.
               </p>
-            </div>
+            </article>
           </div>
         </div>
       </section>
 
+      <!-- Contact Section -->
       <section class="contact light" id="contact">
         <div class="container">
           <div class="contact-intro">
@@ -209,15 +266,16 @@
             <div class="section-heading">
               <h1>
                 Contact
-                <span
-                  >Us<img
+                <span>
+                  Us<img
                     class="leaiiba-img leaiiba-img--after"
-                    src="./img/leaiiba-light.png?v=56"
+                    src="./assets/img/brand/leaiiba-light.png"
                     alt=""
                     width="176"
                     height="296"
                     aria-hidden="true"
-                /></span>
+                  />
+                </span>
               </h1>
             </div>
             <p class="section-description">
@@ -236,16 +294,17 @@
             </dl>
           </div>
 
-          <form class="contact-form" action="index.html" method="post">
+          <form class="contact-form" novalidate>
             <div class="contact-form__header">
               <p>Send a note</p>
               <span>01—04 · Message</span>
             </div>
+
             <div class="inputs-wrapper">
               <div class="input-wrap" data-field="01">
-                <label for="contactFirstName"
-                  >First name <span aria-hidden="true">· Required</span></label
-                >
+                <label for="contactFirstName">
+                  First name <span aria-hidden="true">· Required</span>
+                </label>
                 <input
                   id="contactFirstName"
                   class="contact-input"
@@ -256,10 +315,11 @@
                   placeholder="Your first name"
                 />
               </div>
+
               <div class="input-wrap" data-field="02">
-                <label for="contactLastName"
-                  >Last name <span aria-hidden="true">· Required</span></label
-                >
+                <label for="contactLastName">
+                  Last name <span aria-hidden="true">· Required</span>
+                </label>
                 <input
                   id="contactLastName"
                   class="contact-input"
@@ -270,11 +330,11 @@
                   placeholder="Your last name"
                 />
               </div>
+
               <div class="input-wrap w-100" data-field="03">
-                <label for="contactEmail"
-                  >Email address
-                  <span aria-hidden="true">· Required</span></label
-                >
+                <label for="contactEmail">
+                  Email address <span aria-hidden="true">· Required</span>
+                </label>
                 <input
                   id="contactEmail"
                   class="contact-input"
@@ -285,10 +345,11 @@
                   placeholder="you@example.com"
                 />
               </div>
+
               <div class="input-wrap textarea w-100" data-field="04">
-                <label for="contactMessage"
-                  >Your message <span>· Optional</span></label
-                >
+                <label for="contactMessage">
+                  Your message <span>· Optional</span>
+                </label>
                 <textarea
                   id="contactMessage"
                   class="contact-input"
@@ -298,6 +359,7 @@
                 ></textarea>
               </div>
             </div>
+
             <div class="submit-wrap">
               <p>We will reply to the email above.</p>
               <button type="submit" class="btn contact-send getHover">
@@ -309,25 +371,28 @@
         </div>
       </section>
 
+      <!-- Board Section -->
       <section class="board light-selection" id="board">
         <div class="container">
           <div class="section-heading">
             <h1>
-              <span class="leaiiba leaiiba--horizontal">
+              <span class="leaiiba leaiiba--horizontal" aria-hidden="true">
                 <span class="circle">
                   <span class="point one"></span>
                 </span>
-                <span class="point two"></span> </span
-              >Our Board
+                <span class="point two"></span>
+              </span>
+              Our Board
             </h1>
           </div>
+
           <div class="board-flex">
             <div class="swiper board-swiper" id="boardSwiper">
               <div class="swiper-wrapper">
                 <div class="swiper-slide">
-                  <div class="board-card">
+                  <article class="board-card">
                     <img
-                      src="./img/ali.webp"
+                      src="./assets/img/board/ali.webp"
                       alt="Ali Boughazi"
                       loading="lazy"
                     />
@@ -345,15 +410,16 @@
                         class="getHover"
                         aria-label="Ali Boughazi on LinkedIn"
                       >
-                        <i class="bx bxl-linkedin"></i>
+                        <i class="bx bxl-linkedin" aria-hidden="true"></i>
                       </a>
                     </div>
-                  </div>
+                  </article>
                 </div>
+
                 <div class="swiper-slide">
-                  <div class="board-card">
+                  <article class="board-card">
                     <img
-                      src="./img/zaid.webp"
+                      src="./assets/img/board/zaid.webp"
                       alt="Zaid Harrak"
                       loading="lazy"
                     />
@@ -371,15 +437,16 @@
                         class="getHover"
                         aria-label="Zaid Harrak on LinkedIn"
                       >
-                        <i class="bx bxl-linkedin"></i>
+                        <i class="bx bxl-linkedin" aria-hidden="true"></i>
                       </a>
                     </div>
-                  </div>
+                  </article>
                 </div>
+
                 <div class="swiper-slide">
-                  <div class="board-card">
+                  <article class="board-card">
                     <img
-                      src="./img/youssef.webp"
+                      src="./assets/img/board/youssef.webp"
                       alt="Youssef Demghart"
                       loading="lazy"
                     />
@@ -397,15 +464,16 @@
                         class="getHover"
                         aria-label="Youssef Demghart on LinkedIn"
                       >
-                        <i class="bx bxl-linkedin"></i>
+                        <i class="bx bxl-linkedin" aria-hidden="true"></i>
                       </a>
                     </div>
-                  </div>
+                  </article>
                 </div>
+
                 <div class="swiper-slide">
-                  <div class="board-card">
+                  <article class="board-card">
                     <img
-                      src="./img/aymen2.webp"
+                      src="./assets/img/board/aymen2.webp"
                       alt="Aymen Mrini"
                       loading="lazy"
                     />
@@ -423,13 +491,14 @@
                         class="getHover"
                         aria-label="Aymen Mrini on LinkedIn"
                       >
-                        <i class="bx bxl-linkedin"></i>
+                        <i class="bx bxl-linkedin" aria-hidden="true"></i>
                       </a>
                     </div>
-                  </div>
+                  </article>
                 </div>
               </div>
             </div>
+
             <p class="board-mobile-hint">
               Swipe to explore
               <i class="bx bx-right-arrow-alt" aria-hidden="true"></i>
@@ -438,6 +507,7 @@
         </div>
       </section>
 
+      <!-- CTA Section -->
       <section
         class="cta light-selection"
         id="cta"
@@ -452,7 +522,7 @@
                 <span class="cta-line">
                   <img
                     class="leaiiba-img leaiiba-img--after"
-                    src="./img/leaiiba.png?v=56"
+                    src="./assets/img/brand/leaiiba.png"
                     alt=""
                     width="176"
                     height="296"
@@ -467,7 +537,7 @@
                 <span class="cta-block-label">Assets</span>
                 <p>
                   Past papers from the <strong>X</strong>,
-                  <strong>Mines</strong>, <strong>Centrales</strong> and
+                  <strong>Mines</strong>, <strong>Centrale</strong> and
                   <strong>CCINP</strong> organised by chapter, with full
                   solutions.
                 </p>
@@ -476,7 +546,7 @@
 
             <div class="cta-right">
               <img
-                src="./img/about1.webp"
+                src="./assets/img/campus/about1.webp"
                 alt="LYMED alumni and students gathered together"
                 class="cta-img"
                 width="800"
@@ -493,6 +563,7 @@
       </section>
     </main>
 
+    <!-- Footer -->
     <footer class="site-footer" aria-labelledby="footer-brand">
       <div class="site-footer__inner">
         <div class="site-footer__meta">
@@ -507,7 +578,7 @@
           <h2 id="footer-brand" class="site-footer__brand">
             Alumly<img
               class="leaiiba-img leaiiba-img--after site-footer__leaiiba"
-              src="./img/leaiiba-light.png?v=56"
+              src="./assets/img/brand/leaiiba-light.png"
               alt=""
               width="176"
               height="296"
@@ -521,7 +592,7 @@
           <a href="#about" class="getHover">About</a>
           <a href="#mission" class="getHover">Mission</a>
           <a href="#board" class="getHover">Board</a>
-          <a href="#cta" class="getHover">Assets</a>
+          <a href="drive.html" class="getHover">Drive</a>
           <a href="#contact" class="getHover">Contact</a>
         </nav>
 
@@ -550,10 +621,14 @@
       </div>
     </footer>
 
-    <!-- Javascript Files -->
+    <!-- Scripts -->
     <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
     <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js"></script>
     <script src="https://cdn.jsdelivr.net/npm/swiper@11/swiper-bundle.min.js"></script>
-    <script src="js/script.js?v=82"></script>
+    <script src="assets/js/config.js"></script>
+    <script src="assets/js/core/cursor.js"></script>
+    <script src="assets/js/core/contact.js"></script>
+    <script src="assets/js/core/footer.js"></script>
+    <script src="assets/js/pages/home.js"></script>
   </body>
 </html>
