@@ -45,8 +45,11 @@
         tags: "",
       },
 
-      /* Inline two-step admin confirmation */
+      /* Admin Panel state */
+      adminTab: "drive",
       confirmingRequestId: null,
+      confirmingAlumniDeleteId: null,
+      alumniRequests: [],
 
       /* Filters & Sorting */
       viewMode: "grid",
@@ -102,6 +105,7 @@
           } else {
             this.currentUser = null;
             this.registrationRequests = [];
+            this.alumniRequests = [];
             this.userStarredIds = new Set();
             if (this.currentView === "admin") this.currentView = "drive";
           }
@@ -119,6 +123,7 @@
         this.isUploadModalOpen = false;
         this.mobileNavOpen = false;
         this.confirmingRequestId = null;
+        this.confirmingAlumniDeleteId = null;
       },
 
       refreshScrollTriggers() {
@@ -152,11 +157,14 @@
         this.resetFilters();
       },
 
-      openAdminPanel() {
+      openAdminPanel(tab = "drive") {
         if (this.currentUser?.role !== "admin") return;
+        this.adminTab = tab;
         this.currentView = "admin";
         this.confirmingRequestId = null;
+        this.confirmingAlumniDeleteId = null;
         this.loadRegistrationRequests();
+        this.loadAlumniRequests();
       },
 
       showMyResources() {
@@ -194,7 +202,10 @@
               };
 
           if (this.currentUser.role === "admin") {
-            await this.loadRegistrationRequests();
+            await Promise.all([
+              this.loadRegistrationRequests(),
+              this.loadAlumniRequests(),
+            ]);
           }
         } catch (err) {
           console.error("Erreur profil :", err);
@@ -467,6 +478,69 @@
       get pendingCount() {
         return this.registrationRequests.filter((r) => r.status === "pending")
           .length;
+      },
+
+      get alumniPendingCount() {
+        return this.alumniRequests.filter((r) => r.status === "pending").length;
+      },
+
+      get totalPendingCount() {
+        return this.pendingCount + this.alumniPendingCount;
+      },
+
+      async loadAlumniRequests() {
+        if (!sbClient) return;
+        try {
+          const { data, error } = await sbClient
+            .from("alumni_directory")
+            .select("*")
+            .order("created_at", { ascending: false });
+          if (error) throw error;
+          this.alumniRequests = data || [];
+        } catch (err) {
+          console.warn("Table alumni_directory non disponible ou erreur :", err.message);
+        }
+      },
+
+      async updateAlumniStatus(req, nextStatus) {
+        if (!sbClient) return;
+        try {
+          const { error } = await sbClient
+            .from("alumni_directory")
+            .update({ status: nextStatus })
+            .eq("id", req.id);
+          if (error) throw error;
+          req.status = nextStatus;
+          this.showToast(
+            nextStatus === "approved"
+              ? `${req.full_name} publié(e) dans l'annuaire Alumni !`
+              : `Demande Alumni de ${req.full_name} refusée.`
+          );
+        } catch (err) {
+          this.showToast("Erreur : " + err.message, "error");
+        }
+      },
+
+      async deleteAlumniRequest(req) {
+        if (!sbClient) return;
+        if (this.confirmingAlumniDeleteId !== req.id) {
+          this.confirmingAlumniDeleteId = req.id;
+          return;
+        }
+        this.confirmingAlumniDeleteId = null;
+        try {
+          const { error } = await sbClient
+            .from("alumni_directory")
+            .delete()
+            .eq("id", req.id);
+          if (error) throw error;
+          this.alumniRequests = this.alumniRequests.filter(
+            (r) => r.id !== req.id
+          );
+          this.showToast("Fiche alumni supprimée.");
+        } catch (err) {
+          this.showToast("Erreur : " + err.message, "error");
+        }
       },
 
       async approveRequest(req) {

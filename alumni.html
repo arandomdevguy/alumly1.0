@@ -1,0 +1,728 @@
+<!doctype html>
+<html lang="fr" x-data="alumniDirectoryApp" @keydown.escape.window="closeModals()">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta
+      name="description"
+      content="Annuaire officiel des alumnis du Lycée Méditerranéen (LYMED). Recherchez un ancien par nom ou école intégrée et rejoignez le réseau."
+    />
+    <title>Alumly — Annuaire des Alumnis LYMED</title>
+
+    <!-- Icons -->
+    <link
+      href="https://unpkg.com/boxicons@2.1.1/css/boxicons.min.css"
+      rel="stylesheet"
+    />
+
+    <!-- Modular Stylesheets -->
+    <link rel="stylesheet" href="assets/css/base/tokens.css" />
+    <link rel="stylesheet" href="assets/css/base/reset.css" />
+    <link rel="stylesheet" href="assets/css/components/cursor.css" />
+    <link rel="stylesheet" href="assets/css/components/buttons.css" />
+    <link rel="stylesheet" href="assets/css/components/navbar.css" />
+    <link rel="stylesheet" href="assets/css/components/footer.css" />
+    <link rel="stylesheet" href="assets/css/pages/alumni.css" />
+  </head>
+
+  <body>
+    <div class="cursor cursor-circle" aria-hidden="true"></div>
+    <div class="cursor cursor-point" aria-hidden="true"></div>
+
+    <main>
+      <!-- Hero Showcase -->
+      <section class="showcase-area alumni-showcase">
+        <div class="container">
+          <nav
+            class="site-nav"
+            aria-label="Primary"
+            :class="{ 'is-open': mobileNavOpen }"
+            @click.outside="mobileNavOpen = false"
+          >
+            <div class="nav-spacer-left" aria-hidden="true"></div>
+
+            <a
+              href="index.html"
+              class="signature-link getHover"
+              title="Retour à l'accueil Alumly"
+            >
+              <img
+                src="./assets/img/brand/signature.webp"
+                class="signature"
+                alt="Alumly"
+              />
+            </a>
+
+            <button
+              class="mobile-menu-toggle getHover"
+              type="button"
+              :aria-expanded="mobileNavOpen"
+              aria-controls="primaryNavigation"
+              @click.stop="mobileNavOpen = !mobileNavOpen"
+            >
+              <span>Menu</span>
+              <i class="bx bx-menu-alt-right" aria-hidden="true"></i>
+            </button>
+
+            <ul id="primaryNavigation" class="site-nav__list">
+              <li class="nav-link getHover">
+                <a href="index.html#about" @click="mobileNavOpen = false">About</a>
+              </li>
+              <li class="nav-link getHover">
+                <a
+                  href="#alumni-directory"
+                  class="is-active"
+                  @click="currentView = 'directory'; mobileNavOpen = false;"
+                  >Alumni</a
+                >
+              </li>
+              <li class="nav-link getHover">
+                <a href="drive.html" @click="mobileNavOpen = false">Drive</a>
+              </li>
+              <li class="nav-link getHover">
+                <a href="index.html#contact" @click="mobileNavOpen = false">Contact</a>
+              </li>
+              <li class="nav-link" x-show="isAdmin" x-cloak>
+                <button
+                  type="button"
+                  @click="toggleAdminView(); mobileNavOpen = false;"
+                  class="btn-admin-nav getHover"
+                  :class="currentView === 'admin' ? 'is-active' : ''"
+                >
+                  <i class="bx bx-shield-quarter" aria-hidden="true"></i>
+                  <span x-text="currentView === 'admin' ? 'Annuaire' : 'Modération'"></span>
+                  <span
+                    x-show="pendingCount > 0 && currentView !== 'admin'"
+                    class="pending-bubble"
+                    x-text="pendingCount"
+                  ></span>
+                </button>
+              </li>
+            </ul>
+          </nav>
+
+          <!-- Hero Center -->
+          <div class="alumni-hero-center">
+            <p class="alumni-hero-eyebrow"># lymed network · annuaire officiel</p>
+            <h1 class="big-name getHover">
+              Alumni <br />
+              <span>Directory</span>
+            </h1>
+            <p class="alumni-hero-desc">
+              Retrouvez les anciens du <strong>LYMED</strong> par nom ou par
+              <strong>école intégrée</strong>, ou envoyez votre demande
+              d'adhésion pour rejoindre l'annuaire vérifié par le bureau.
+            </p>
+            <div class="alumni-hero-actions">
+              <button
+                type="button"
+                @click="openJoinModal()"
+                class="btn btn-accent getHover"
+              >
+                <span>Rejoindre l'annuaire</span>
+                <i class="bx bx-user-plus" aria-hidden="true"></i>
+              </button>
+              <a
+                href="#alumni-directory"
+                @click="currentView = 'directory'"
+                class="btn btn-ghost-dark getHover"
+              >
+                <span>Parcourir</span>
+                <i class="bx bx-down-arrow-alt" aria-hidden="true"></i>
+              </a>
+            </div>
+          </div>
+
+          <a href="#alumni-directory" class="scroll-indicator getHover">
+            <span class="scroll-indicator__label">Explore</span>
+            <span class="scroll-indicator__line" aria-hidden="true"></span>
+          </a>
+
+          <div class="bottom-section">
+            <p>
+              <i class="bx bx-group" aria-hidden="true"></i>
+              Réseau CPGE LYMED · Martil
+            </p>
+            <ul class="social-media">
+              <li>
+                <a
+                  href="https://www.instagram.com/alumni_lymed/"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  class="getHover"
+                  aria-label="Alumly on Instagram"
+                >
+                  <i class="bx bxl-instagram" aria-hidden="true"></i>
+                </a>
+              </li>
+              <li>
+                <a
+                  href="https://www.linkedin.com/company/alumly-anciens-du-lymed/"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  class="getHover"
+                  aria-label="Alumly on LinkedIn"
+                >
+                  <i class="bx bxl-linkedin" aria-hidden="true"></i>
+                </a>
+              </li>
+            </ul>
+          </div>
+        </div>
+      </section>
+
+      <!-- SECTION 1 : PUBLIC ALUMNI DIRECTORY -->
+      <section
+        class="alumni-directory"
+        id="alumni-directory"
+        x-show="currentView === 'directory'"
+      >
+        <div class="container">
+          <div class="section-heading">
+            <h1>
+              <span class="leaiiba leaiiba--horizontal" aria-hidden="true">
+                <span class="circle"><span class="point one"></span></span>
+                <span class="point two"></span>
+              </span>
+              The Directory<span class="no9ta" aria-hidden="true"></span>
+            </h1>
+          </div>
+
+          <p class="section-description">
+            Recherchez un alumni par son nom ou son école intégrée pour échanger
+            sur un concours, une école ou un parcours.
+          </p>
+
+          <!-- Search & Controls -->
+          <div class="alumni-filter-wrap">
+            <div class="alumni-search-box">
+              <i class="bx bx-search" aria-hidden="true"></i>
+              <input
+                type="text"
+                x-model="searchQuery"
+                aria-label="Rechercher par nom ou école intégrée"
+                placeholder="Rechercher par nom ou école intégrée (ex: CentraleSupélec, Polytechnique, Mines...)"
+              />
+              <button
+                type="button"
+                x-show="searchQuery"
+                x-cloak
+                @click="searchQuery = ''"
+                class="search-clear-btn getHover"
+                aria-label="Effacer la recherche"
+              >
+                <i class="bx bx-x" aria-hidden="true"></i>
+              </button>
+              <span class="search-cmd" aria-hidden="true">⌘K</span>
+            </div>
+
+            <div class="alumni-controls-row">
+              <div class="filter-select-group">
+                <label for="alumniPromoFilter">Promo</label>
+                <select id="alumniPromoFilter" x-model="selectedPromo" class="getHover">
+                  <option value="all">Toutes les promos</option>
+                  <template x-for="promo in availablePromos" :key="promo">
+                    <option :value="promo" x-text="'Promo ' + promo"></option>
+                  </template>
+                </select>
+              </div>
+
+              <div class="filter-select-group">
+                <label for="alumniSort">Trier par</label>
+                <select id="alumniSort" x-model="sortBy" class="getHover">
+                  <option value="promo_desc">Promo récente</option>
+                  <option value="name_asc">Nom (A → Z)</option>
+                  <option value="school_asc">École (A → Z)</option>
+                </select>
+              </div>
+
+              <div class="results-meta-right">
+                <button
+                  type="button"
+                  x-show="hasActiveFilters"
+                  x-cloak
+                  @click="resetFilters()"
+                  class="btn-reset-filters getHover"
+                >
+                  Réinitialiser
+                </button>
+                <span
+                  class="results-badge"
+                  x-text="filteredAlumni().length + ' alumni(s)'"
+                ></span>
+              </div>
+            </div>
+          </div>
+
+          <!-- Loading Skeletons -->
+          <div class="alumni-grid" x-show="isLoadingList">
+            <div class="alumni-card alumni-card--skeleton" aria-hidden="true"></div>
+            <div class="alumni-card alumni-card--skeleton" aria-hidden="true"></div>
+            <div class="alumni-card alumni-card--skeleton" aria-hidden="true"></div>
+          </div>
+
+          <!-- Alumni Cards Grid (Strictly: Name, Promo, School, LinkedIn) -->
+          <div
+            class="alumni-grid"
+            x-show="!isLoadingList && filteredAlumni().length > 0"
+            x-cloak
+          >
+            <template x-for="person in filteredAlumni()" :key="person.id">
+              <article class="alumni-card getHover">
+                <div class="alumni-card__top">
+                  <span
+                    class="alumni-card__promo"
+                    x-text="'Promo ' + person.promo"
+                  ></span>
+                  <a
+                    :href="person.linkedin_url"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    class="alumni-card__linkedin-icon getHover"
+                    :aria-label="'LinkedIn de ' + person.full_name"
+                  >
+                    <i class="bx bxl-linkedin" aria-hidden="true"></i>
+                  </a>
+                </div>
+
+                <div class="alumni-card__body">
+                  <h3 class="alumni-card__name" x-text="person.full_name"></h3>
+                  <p class="alumni-card__school">
+                    <i class="bx bxs-graduation" aria-hidden="true"></i>
+                    <span x-text="person.school"></span>
+                  </p>
+                </div>
+
+                <a
+                  :href="person.linkedin_url"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  class="alumni-card__link getHover"
+                >
+                  <span>Profil LinkedIn</span>
+                  <i class="bx bx-right-arrow-alt" aria-hidden="true"></i>
+                </a>
+              </article>
+            </template>
+          </div>
+
+          <!-- Empty State -->
+          <div
+            x-show="!isLoadingList && filteredAlumni().length === 0"
+            x-cloak
+            class="empty-results-box"
+          >
+            <i class="bx bx-user-x" aria-hidden="true"></i>
+            <h4>Aucun alumni trouvé</h4>
+            <p
+              x-text="hasActiveFilters ? 'Aucun profil ne correspond à votre recherche.' : 'L'annuaire est en cours de constitution. Soyez le premier à y figurer !'"
+            ></p>
+            <button
+              type="button"
+              x-show="hasActiveFilters"
+              @click="resetFilters()"
+              class="btn btn-light getHover"
+            >
+              Réinitialiser la recherche
+            </button>
+            <button
+              type="button"
+              x-show="!hasActiveFilters"
+              @click="openJoinModal()"
+              class="btn btn-primary getHover"
+            >
+              Rejoindre l'annuaire
+            </button>
+          </div>
+
+          <!-- Join Directory Callout -->
+          <div class="alumni-join-banner">
+            <div class="banner-inner">
+              <span class="banner-tag">Réseau vérifié LYMED</span>
+              <h3>Vous êtes ancien du LyMed ?</h3>
+              <p>
+                Soumettez votre nom, votre promo, votre école intégrée et votre
+                LinkedIn. Une fois validé par le bureau, votre profil apparaîtra
+                dans l'annuaire.
+              </p>
+              <button
+                type="button"
+                @click="openJoinModal()"
+                class="btn btn-accent getHover"
+              >
+                Demander mon ajout
+                <i class="bx bx-right-arrow-alt" aria-hidden="true"></i>
+              </button>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- SECTION 2 : INLINE ADMIN MODERATION (Admins Only) -->
+      <section
+        class="admin-panel-section"
+        x-show="isAdmin && currentView === 'admin'"
+        x-cloak
+      >
+        <div class="container">
+          <div class="admin-header-row">
+            <div>
+              <span class="admin-eyebrow">LYMED ADMINISTRATION · ANNUAIRE</span>
+              <h2 class="admin-main-title">Modération des Alumnis</h2>
+            </div>
+            <button
+              type="button"
+              @click="currentView = 'directory'"
+              class="btn btn-light getHover"
+            >
+              <i class="bx bx-arrow-back" aria-hidden="true"></i>
+              Revenir à l'annuaire
+            </button>
+          </div>
+
+          <div class="admin-stats-grid">
+            <div class="admin-stat-card">
+              <span class="stat-lbl">Demandes en attente</span>
+              <h3 class="stat-val pending-text" x-text="pendingCount"></h3>
+            </div>
+            <div class="admin-stat-card">
+              <span class="stat-lbl">Alumnis publiés</span>
+              <h3
+                class="stat-val approved-text"
+                x-text="allRequests.filter(r => r.status === 'approved').length"
+              ></h3>
+            </div>
+            <div class="admin-stat-card">
+              <span class="stat-lbl">Demandes refusées</span>
+              <h3
+                class="stat-val"
+                x-text="allRequests.filter(r => r.status === 'rejected').length"
+              ></h3>
+            </div>
+          </div>
+
+          <div class="table-container">
+            <table class="drive-table">
+              <thead>
+                <tr>
+                  <th>Nom</th>
+                  <th>Promo</th>
+                  <th>École intégrée</th>
+                  <th>LinkedIn</th>
+                  <th>Statut</th>
+                  <th class="text-right">Décision</th>
+                </tr>
+              </thead>
+              <tbody>
+                <template x-if="allRequests.length === 0">
+                  <tr>
+                    <td colspan="6" style="text-align: center; padding: 2.5rem;">
+                      Aucune demande d'adhésion à l'annuaire pour le moment.
+                    </td>
+                  </tr>
+                </template>
+
+                <template x-for="req in allRequests" :key="req.id">
+                  <tr>
+                    <td>
+                      <strong class="table-title" x-text="req.full_name"></strong>
+                    </td>
+                    <td x-text="'Promo ' + req.promo"></td>
+                    <td x-text="req.school"></td>
+                    <td>
+                      <a
+                        :href="req.linkedin_url"
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        class="btn-view-proof getHover"
+                      >
+                        <i class="bx bxl-linkedin" aria-hidden="true"></i>
+                        Vérifier
+                      </a>
+                    </td>
+                    <td>
+                      <span
+                        class="status-chip"
+                        :class="req.status"
+                        x-text="getStatusLabel(req.status)"
+                      ></span>
+                    </td>
+                    <td class="text-right">
+                      <div class="admin-decision-btns">
+                        <template x-if="req.status === 'pending'">
+                          <div class="admin-decision-btns">
+                            <button
+                              type="button"
+                              @click="updateRequestStatus(req, 'approved')"
+                              class="btn-approve getHover"
+                              title="Valider et publier"
+                            >
+                              <i class="bx bx-check" aria-hidden="true"></i>
+                            </button>
+                            <button
+                              type="button"
+                              @click="updateRequestStatus(req, 'rejected')"
+                              class="btn-reject getHover"
+                              title="Refuser"
+                            >
+                              <i class="bx bx-x" aria-hidden="true"></i>
+                            </button>
+                          </div>
+                        </template>
+
+                        <template x-if="req.status !== 'pending'">
+                          <div class="admin-decision-btns">
+                            <button
+                              type="button"
+                              @click="deleteRequest(req)"
+                              class="btn-view-proof getHover"
+                              x-text="confirmingDeleteId === req.id ? 'Confirmer suppression' : 'Supprimer'"
+                            ></button>
+                            <button
+                              type="button"
+                              x-show="confirmingDeleteId === req.id"
+                              @click="confirmingDeleteId = null"
+                              class="btn-view-proof getHover"
+                            >
+                              Annuler
+                            </button>
+                          </div>
+                        </template>
+                      </div>
+                    </td>
+                  </tr>
+                </template>
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <!-- MODAL : DEMANDE D'ADHÉSION ALUMNI -->
+    <div
+      class="drive-modal"
+      role="dialog"
+      aria-modal="true"
+      aria-label="Rejoindre l'annuaire Alumni"
+      x-show="isJoinModalOpen"
+      x-cloak
+      x-transition.opacity
+      @click.self="isJoinModalOpen = false"
+    >
+      <div class="drive-modal-card">
+        <div class="modal-header">
+          <div>
+            <span class="modal-eyebrow">ANNUAIRE ALUMLY</span>
+            <h2 class="modal-title">Rejoindre l'annuaire</h2>
+          </div>
+          <button
+            type="button"
+            class="modal-close getHover"
+            aria-label="Fermer la fenêtre"
+            @click="isJoinModalOpen = false"
+          >
+            &times;
+          </button>
+        </div>
+
+        <template x-if="!joinSubmitted">
+          <form @submit.prevent="submitJoinRequest()" class="modal-form-body">
+            <div x-show="joinError" x-cloak class="auth-error-box" x-text="joinError"></div>
+
+            <div class="form-group-item">
+              <label for="alumniFullName">Nom complet *</label>
+              <input
+                id="alumniFullName"
+                type="text"
+                x-model="joinForm.full_name"
+                required
+                placeholder="Ex: Yassir Serroukh"
+                class="drive-styled-input"
+              />
+            </div>
+
+            <div class="form-row-dual">
+              <div class="form-group-item">
+                <label for="alumniPromo">Promo *</label>
+                <input
+                  id="alumniPromo"
+                  type="number"
+                  x-model="joinForm.promo"
+                  required
+                  min="2010"
+                  max="2040"
+                  placeholder="2026"
+                  class="drive-styled-input"
+                />
+              </div>
+
+              <div class="form-group-item">
+                <label for="alumniSchool">École intégrée *</label>
+                <input
+                  id="alumniSchool"
+                  type="text"
+                  list="schoolsSuggestions"
+                  x-model="joinForm.school"
+                  required
+                  placeholder="Ex: CentraleSupélec"
+                  class="drive-styled-input"
+                />
+                <datalist id="schoolsSuggestions">
+                  <option value="École Polytechnique"></option>
+                  <option value="ENS Ulm"></option>
+                  <option value="ENS Lyon"></option>
+                  <option value="ENS Paris-Saclay"></option>
+                  <option value="Mines Paris - PSL"></option>
+                  <option value="École des Ponts ParisTech"></option>
+                  <option value="CentraleSupélec"></option>
+                  <option value="Télécom Paris"></option>
+                  <option value="ENSTA Paris"></option>
+                  <option value="ISAE-SUPAERO"></option>
+                  <option value="ENSAE Paris"></option>
+                  <option value="Centrale Lyon"></option>
+                  <option value="IMT Atlantique"></option>
+                  <option value="Ensimag"></option>
+                  <option value="ENSEEIHT"></option>
+                </datalist>
+              </div>
+            </div>
+
+            <div class="form-group-item">
+              <label for="alumniLinkedin">Lien LinkedIn *</label>
+              <input
+                id="alumniLinkedin"
+                type="text"
+                x-model="joinForm.linkedin_url"
+                required
+                placeholder="https://www.linkedin.com/in/votre-profil/"
+                class="drive-styled-input"
+              />
+              <span class="form-hint">
+                Seules ces 4 informations seront affichées après validation par un administrateur.
+              </span>
+            </div>
+
+            <div class="modal-footer-actions">
+              <button
+                type="button"
+                @click="isJoinModalOpen = false"
+                class="btn btn-ghost-dark getHover"
+              >
+                Annuler
+              </button>
+              <button
+                type="submit"
+                class="btn btn-accent getHover"
+                :disabled="isSubmitting"
+              >
+                <span x-show="!isSubmitting">Envoyer la demande</span>
+                <span x-show="isSubmitting">Envoi en cours...</span>
+              </button>
+            </div>
+          </form>
+        </template>
+
+        <template x-if="joinSubmitted">
+          <div class="register-success-state">
+            <div class="success-icon-badge">
+              <i class="bx bx-check" aria-hidden="true"></i>
+            </div>
+            <h4>Demande transmise</h4>
+            <p>
+              Merci ! Votre profil est en attente de vérification par un
+              administrateur Alumly. Il apparaîtra dans l'annuaire dès sa
+              validation.
+            </p>
+            <button
+              type="button"
+              @click="isJoinModalOpen = false"
+              class="btn btn-accent getHover"
+            >
+              Fermer
+            </button>
+          </div>
+        </template>
+      </div>
+    </div>
+
+    <!-- Toast Notification -->
+    <div
+      class="toast-popup"
+      id="toastNotice"
+      role="status"
+      aria-live="polite"
+    ></div>
+
+    <!-- Footer -->
+    <footer class="site-footer" aria-labelledby="footer-brand">
+      <div class="site-footer__inner">
+        <div class="site-footer__meta">
+          <p class="site-footer__eyebrow"># alumly · depuis 2023</p>
+          <p class="site-footer__place">
+            <i class="bx bx-map" aria-hidden="true"></i>
+            Martil, Maroc
+          </p>
+        </div>
+
+        <div class="site-footer__stamp">
+          <h2 id="footer-brand" class="site-footer__brand">
+            Alumly<img
+              class="leaiiba-img leaiiba-img--after site-footer__leaiiba"
+              src="./assets/img/brand/leaiiba-light.png"
+              alt=""
+              width="176"
+              height="296"
+              aria-hidden="true"
+            />
+          </h2>
+          <p class="site-footer__line">Aujourd'hui pour demain</p>
+        </div>
+
+        <nav class="site-footer__nav" aria-label="Footer">
+          <a href="index.html#about" class="getHover">About</a>
+          <a href="index.html#mission" class="getHover">Mission</a>
+          <a href="index.html#board" class="getHover">Board</a>
+          <a href="#alumni-directory" class="getHover">Alumni</a>
+          <a href="drive.html" class="getHover">Drive</a>
+          <a href="index.html#contact" class="getHover">Contact</a>
+        </nav>
+
+        <div class="site-footer__base">
+          <div class="site-footer__social">
+            <a
+              href="https://www.linkedin.com/company/alumly-anciens-du-lymed/"
+              target="_blank"
+              rel="noopener noreferrer"
+              class="getHover"
+              >LinkedIn</a
+            >
+            <a
+              href="https://www.instagram.com/alumni_lymed/"
+              target="_blank"
+              rel="noopener noreferrer"
+              class="getHover"
+              >Instagram</a
+            >
+          </div>
+          <p class="site-footer__credit">
+            Made with <span class="site-footer__l7ob">l7ob</span> · © 2026
+            Alumly
+          </p>
+        </div>
+      </div>
+    </footer>
+
+    <!-- Scripts -->
+    <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
+    <script src="assets/js/config.js"></script>
+    <script src="assets/js/core/cursor.js"></script>
+    <script src="assets/js/core/footer.js"></script>
+    <script src="assets/js/pages/alumni.js"></script>
+    <script
+      defer
+      src="https://cdn.jsdelivr.net/npm/alpinejs@3.x.x/dist/cdn.min.js"
+    ></script>
+  </body>
+</html>

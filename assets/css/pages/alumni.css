@@ -1,0 +1,1017 @@
+/* ==========================================================================
+   ALUMLY ALUMNI — Directory Page Styles (Hero, Search, Cards, Modal, Admin)
+   ========================================================================== */
+
+/* ---------- 1. Hero ---------- */
+.alumni-showcase {
+  position: relative;
+  background-color: var(--color-primary);
+  width: 100%;
+  overflow: hidden;
+  isolation: isolate;
+}
+
+.alumni-showcase::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background:
+    radial-gradient(
+      circle at 50% 42%,
+      rgba(255, 172, 172, 0.085),
+      transparent 56%
+    ),
+    repeating-linear-gradient(
+      90deg,
+      transparent 0,
+      transparent 96px,
+      rgba(212, 217, 225, 0.025) 96px,
+      rgba(212, 217, 225, 0.025) 97px
+    );
+  pointer-events: none;
+  z-index: 0;
+}
+
+.alumni-showcase .container {
+  position: relative;
+  z-index: 1;
+  padding: var(--spacing-md) var(--spacing-xl) var(--spacing-lg);
+  min-height: 37.5rem;
+  height: 100vh;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.alumni-hero-center {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  margin: auto 0;
+  width: 100%;
+  max-width: 58rem;
+}
+
+.alumni-hero-eyebrow {
+  color: var(--color-secondary);
+  font-size: var(--font-size-xs);
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  margin-bottom: var(--spacing-md);
+}
+
+.alumni-showcase .big-name {
+  color: var(--color-text-light);
+  font-size: var(--font-size-hero);
+  font-family: var(--font-display);
+  text-align: center;
+  text-transform: uppercase;
+  font-weight: 100;
+  line-height: 0.98;
+}
+
+.alumni-showcase .big-name span {
+  display: block;
+}
+
+.alumni-hero-desc {
+  margin-top: var(--spacing-lg);
+  color: var(--color-text-light);
+  font-size: var(--font-size-lg);
+  font-weight: var(--font-weight-light);
+  line-height: 1.7;
+  max-width: 40rem;
+}
+
+.alumni-hero-desc strong {
+  color: var(--color-secondary);
+  font-weight: var(--font-weight-semibold);
+}
+
+.alumni-hero-actions {
+  margin-top: var(--spacing-xl);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.85rem;
+  flex-wrap: wrap;
+}
+
+.scroll-indicator {
+  position: absolute;
+  left: 50%;
+  bottom: var(--spacing-lg);
+  transform: translateX(-50%);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: var(--spacing-sm);
+  z-index: 10;
+}
+
+.scroll-indicator__label {
+  color: var(--color-secondary);
+  text-transform: uppercase;
+  font-size: var(--font-size-xs);
+  letter-spacing: 0.14em;
+}
+
+.scroll-indicator__line {
+  width: 1px;
+  height: 3.1rem;
+  background-image: linear-gradient(
+    to top,
+    var(--color-gradient-start),
+    var(--color-gradient-end)
+  );
+  transition: transform var(--transition-normal);
+  transform-origin: top center;
+}
+
+.scroll-indicator:hover .scroll-indicator__line {
+  transform: scaleY(1.15);
+}
+
+.alumni-showcase .bottom-section {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  width: 100%;
+}
+
+.alumni-showcase .bottom-section p {
+  color: var(--color-text-tertiary);
+  font-size: var(--font-size-sm);
+  display: inline-flex;
+  align-items: center;
+  gap: var(--spacing-sm);
+}
+
+.alumni-showcase .bottom-section p i {
+  color: var(--color-secondary);
+  font-size: var(--font-size-icon-md);
+}
+
+.alumni-showcase .social-media {
+  display: flex;
+  gap: var(--spacing-sm);
+}
+
+.alumni-showcase .social-media a {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  font-size: var(--font-size-icon-md);
+  color: var(--color-text-tertiary);
+  transition: color var(--transition-normal);
+}
+
+.alumni-showcase .social-media a:hover {
+  color: var(--color-secondary);
+}
+
+/* Navbar Admin Toggle Badge */
+.btn-admin-nav {
+  background: rgba(255, 172, 172, 0.12);
+  border: 1px solid rgba(255, 172, 172, 0.45);
+  color: var(--color-secondary);
+  padding: 0.45rem 0.9rem;
+  font-family: inherit;
+  font-size: var(--font-size-xs);
+  font-weight: var(--font-weight-semibold);
+  letter-spacing: 0.05em;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45rem;
+  transition:
+    background-color var(--transition-normal),
+    color var(--transition-normal);
+}
+
+.btn-admin-nav:hover,
+.btn-admin-nav.is-active {
+  background: var(--color-secondary);
+  color: var(--color-primary);
+}
+
+.pending-bubble {
+  background-color: var(--color-danger);
+  color: var(--color-white);
+  font-size: 0.65rem;
+  font-weight: 700;
+  padding: 1px 6px;
+  border-radius: 999px;
+}
+
+/* ---------- 2. Directory Section ---------- */
+.alumni-directory {
+  background-color: var(--color-bg);
+  padding: var(--spacing-4xl) 0 var(--spacing-6xl);
+  min-height: 90vh;
+}
+
+.alumni-directory .section-heading {
+  padding-top: var(--spacing-xl);
+}
+
+.alumni-directory .section-heading::before {
+  display: none;
+}
+
+/* Search & Filter Bar */
+.alumni-filter-wrap {
+  margin: var(--spacing-xl) auto var(--spacing-3xl);
+  max-width: 76rem;
+  background-color: var(--color-white);
+  border: 1px solid var(--color-border);
+  padding: 1.35rem 1.5rem;
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+}
+
+.alumni-search-box {
+  display: flex;
+  align-items: center;
+  background-color: var(--color-bg);
+  border: 1px solid transparent;
+  padding: 0.78rem 1.1rem;
+  transition:
+    border-color var(--transition-fast),
+    background-color var(--transition-fast);
+}
+
+.alumni-search-box:focus-within {
+  background-color: var(--color-white);
+  border-color: var(--color-primary);
+}
+
+.alumni-search-box i {
+  font-size: 1.25rem;
+  color: var(--color-text-secondary);
+  margin-right: 0.75rem;
+}
+
+.alumni-search-box input {
+  flex: 1;
+  border: none;
+  outline: none;
+  font-family: inherit;
+  font-size: var(--font-size-base);
+  color: var(--color-primary);
+  background: transparent;
+}
+
+.search-clear-btn {
+  background: transparent;
+  border: none;
+  color: var(--color-text-secondary);
+  font-size: 1.15rem;
+  display: inline-flex;
+  align-items: center;
+  margin-right: 0.5rem;
+}
+
+.search-cmd {
+  font-size: 0.7rem;
+  color: var(--color-text-muted);
+  background: var(--color-white);
+  padding: 0.18rem 0.45rem;
+  border: 1px solid var(--color-border);
+}
+
+.alumni-controls-row {
+  display: flex;
+  align-items: center;
+  gap: 1.1rem;
+  flex-wrap: wrap;
+  padding-top: 0.9rem;
+  border-top: 1px solid var(--color-border-subtle);
+}
+
+.filter-select-group {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45rem;
+}
+
+.filter-select-group label {
+  font-size: 0.68rem;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--color-text-secondary);
+}
+
+.filter-select-group select {
+  background-color: var(--color-bg);
+  border: 1px solid var(--color-border);
+  padding: 0.42rem 0.75rem;
+  font-size: var(--font-size-xs);
+  font-family: inherit;
+  color: var(--color-primary);
+  outline: none;
+}
+
+.filter-select-group select:focus {
+  border-color: var(--color-primary);
+}
+
+.results-meta-right {
+  margin-left: auto;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.85rem;
+}
+
+.btn-reset-filters {
+  background: none;
+  border: none;
+  color: var(--color-primary);
+  font-family: inherit;
+  font-size: var(--font-size-xs);
+  text-decoration: underline;
+}
+
+.results-badge {
+  font-size: var(--font-size-xs);
+  color: var(--color-text-secondary);
+  font-weight: var(--font-weight-medium);
+}
+
+/* ---------- 3. Alumni Cards Grid (Strictly 4 fields: Name, Promo, School, LinkedIn) ---------- */
+.alumni-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 1.35rem;
+  max-width: 76rem;
+  margin: 0 auto;
+}
+
+.alumni-card {
+  background-color: var(--color-white);
+  border: 1px solid var(--color-border);
+  padding: 1.55rem 1.65rem;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 1.25rem;
+  position: relative;
+  animation: alumniCardIn 0.3s var(--ease-out) both;
+  transition:
+    transform var(--transition-normal),
+    box-shadow var(--transition-normal),
+    border-color var(--transition-normal);
+}
+
+@keyframes alumniCardIn {
+  from {
+    opacity: 0;
+    transform: translateY(10px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.alumni-card:hover {
+  transform: translateY(-4px);
+  border-color: var(--color-primary);
+  box-shadow: 0 14px 30px rgba(20, 32, 46, 0.08);
+}
+
+.alumni-card--skeleton {
+  min-height: 11.5rem;
+  background: linear-gradient(90deg, #f6f6f6 25%, #ececec 50%, #f6f6f6 75%);
+  background-size: 200% 100%;
+  animation: shimmer 1.25s infinite linear;
+  pointer-events: none;
+}
+
+@keyframes shimmer {
+  from {
+    background-position: 200% 0;
+  }
+  to {
+    background-position: -200% 0;
+  }
+}
+
+.alumni-card__top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem;
+}
+
+.alumni-card__promo {
+  font-size: 0.68rem;
+  font-weight: var(--font-weight-semibold);
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--color-primary);
+  background-color: var(--color-bg);
+  padding: 0.28rem 0.65rem;
+  border-left: 2px solid var(--color-secondary);
+}
+
+.alumni-card__linkedin-icon {
+  width: 2.15rem;
+  height: 2.15rem;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  border: 1px solid var(--color-border);
+  color: var(--color-primary);
+  font-size: 1.15rem;
+  transition:
+    background-color var(--transition-fast),
+    border-color var(--transition-fast),
+    color var(--transition-fast);
+}
+
+.alumni-card__linkedin-icon:hover {
+  background-color: var(--color-primary);
+  border-color: var(--color-primary);
+  color: var(--color-secondary);
+}
+
+.alumni-card__body {
+  display: flex;
+  flex-direction: column;
+  gap: 0.45rem;
+}
+
+.alumni-card__name {
+  font-size: 1.15rem;
+  font-weight: var(--font-weight-bold);
+  color: var(--color-primary);
+  line-height: 1.25;
+}
+
+.alumni-card__school {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45rem;
+  font-size: var(--font-size-base);
+  color: var(--color-text-secondary);
+  line-height: 1.4;
+}
+
+.alumni-card__school i {
+  color: var(--color-primary);
+  opacity: 0.65;
+  font-size: 1rem;
+  flex-shrink: 0;
+}
+
+.alumni-card__link {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding-top: 0.85rem;
+  border-top: 1px solid var(--color-border-subtle);
+  font-size: 0.72rem;
+  font-weight: var(--font-weight-semibold);
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--color-primary);
+  transition: color var(--transition-fast);
+}
+
+.alumni-card__link:hover {
+  color: var(--color-text-muted);
+}
+
+.alumni-card__link i {
+  font-size: 1rem;
+  transition: transform var(--transition-fast);
+}
+
+.alumni-card__link:hover i {
+  transform: translateX(3px);
+}
+
+/* ---------- 4. Empty State & Join Banner ---------- */
+.empty-results-box {
+  max-width: 76rem;
+  margin: 0 auto;
+  text-align: center;
+  padding: 4.25rem 1.5rem;
+  background-color: var(--color-white);
+  border: 1px dashed var(--color-border);
+  color: var(--color-text-secondary);
+}
+
+.empty-results-box i {
+  font-size: 2.8rem;
+  color: var(--color-text-tertiary);
+  margin-bottom: 0.6rem;
+}
+
+.empty-results-box h4 {
+  font-family: var(--font-display);
+  text-transform: uppercase;
+  font-size: 1.35rem;
+  color: var(--color-primary);
+  margin-bottom: 0.4rem;
+}
+
+.empty-results-box p {
+  font-size: var(--font-size-base);
+  margin-bottom: 1.25rem;
+}
+
+.alumni-join-banner {
+  max-width: 76rem;
+  margin: var(--spacing-4xl) auto 0;
+  background: linear-gradient(
+    135deg,
+    var(--color-primary),
+    var(--color-primary-soft)
+  );
+  border: 1px solid rgba(255, 172, 172, 0.35);
+  box-shadow: 0 20px 44px rgba(20, 32, 46, 0.18);
+  padding: clamp(2.5rem, 5vw, 4rem) clamp(1.5rem, 4vw, 2.5rem);
+  text-align: center;
+  position: relative;
+  overflow: hidden;
+}
+
+.alumni-join-banner::before {
+  content: "";
+  position: absolute;
+  top: -45%;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 460px;
+  height: 240px;
+  background: radial-gradient(
+    circle,
+    rgba(255, 172, 172, 0.14),
+    transparent 70%
+  );
+  pointer-events: none;
+}
+
+.banner-inner {
+  max-width: 42rem;
+  margin: 0 auto;
+  position: relative;
+  z-index: 1;
+}
+
+.banner-tag {
+  font-size: var(--font-size-xs);
+  text-transform: uppercase;
+  letter-spacing: 0.16em;
+  color: var(--color-secondary);
+  font-weight: 600;
+  display: inline-block;
+  margin-bottom: 0.6rem;
+}
+
+.alumni-join-banner h3 {
+  font-family: var(--font-display);
+  font-size: clamp(2rem, 3.8vw, 2.75rem);
+  text-transform: uppercase;
+  margin: 0.35rem 0 1rem;
+  color: var(--color-white);
+  letter-spacing: 0.04em;
+  line-height: 1.12;
+}
+
+.alumni-join-banner p {
+  color: var(--color-text-light);
+  font-size: var(--font-size-base);
+  line-height: 1.65;
+  margin: 0 auto var(--spacing-xl);
+  max-width: 36rem;
+}
+
+/* ---------- 5. Inline Admin Moderation Section ---------- */
+.admin-panel-section {
+  background-color: var(--color-bg);
+  min-height: 80vh;
+  padding: var(--spacing-4xl) 0 var(--spacing-6xl);
+}
+
+.admin-header-row {
+  max-width: 76rem;
+  margin: 0 auto var(--spacing-2xl);
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-end;
+  gap: 1.25rem;
+  flex-wrap: wrap;
+}
+
+.admin-eyebrow {
+  display: block;
+  font-size: var(--font-size-xs);
+  letter-spacing: 0.14em;
+  color: var(--color-text-secondary);
+  margin-bottom: 0.25rem;
+}
+
+.admin-main-title {
+  font-family: var(--font-display);
+  font-size: clamp(1.8rem, 3.5vw, 2.5rem);
+  text-transform: uppercase;
+  color: var(--color-primary);
+}
+
+.admin-stats-grid {
+  max-width: 76rem;
+  margin: 0 auto var(--spacing-xl);
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: var(--spacing-lg);
+}
+
+.admin-stat-card {
+  background: var(--color-white);
+  border: 1px solid var(--color-border);
+  padding: 1.4rem 1.5rem;
+}
+
+.stat-lbl {
+  font-size: 0.7rem;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--color-text-secondary);
+}
+
+.stat-val {
+  font-size: 2.1rem;
+  font-weight: 700;
+  margin-top: 0.35rem;
+  color: var(--color-primary);
+}
+
+.stat-val.pending-text {
+  color: var(--color-warning);
+}
+
+.stat-val.approved-text {
+  color: var(--color-success);
+}
+
+.table-container {
+  max-width: 76rem;
+  margin: 0 auto;
+  background-color: var(--color-white);
+  border: 1px solid var(--color-border);
+  overflow-x: auto;
+}
+
+.drive-table {
+  width: 100%;
+  border-collapse: collapse;
+  text-align: left;
+  font-size: var(--font-size-xs);
+}
+
+.drive-table th {
+  background-color: #f6f6f6;
+  color: var(--color-text-secondary);
+  padding: 0.85rem 1rem;
+  text-transform: uppercase;
+  font-size: 0.68rem;
+  letter-spacing: 0.06em;
+  border-bottom: 1px solid var(--color-border);
+  white-space: nowrap;
+}
+
+.drive-table td {
+  padding: 0.9rem 1rem;
+  border-bottom: 1px solid var(--color-border-subtle);
+  color: var(--color-text-primary);
+  vertical-align: middle;
+}
+
+.table-title {
+  display: block;
+  font-size: var(--font-size-sm);
+  color: var(--color-primary);
+}
+
+.btn-view-proof {
+  background: var(--color-white);
+  border: 1px solid var(--color-border);
+  padding: 0.32rem 0.65rem;
+  font-family: inherit;
+  font-size: 0.74rem;
+  color: var(--color-primary);
+  display: inline-flex;
+  align-items: center;
+  gap: 0.3rem;
+  transition: border-color var(--transition-fast);
+}
+
+.btn-view-proof:hover {
+  border-color: var(--color-primary);
+}
+
+.status-chip {
+  font-size: 0.66rem;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  padding: 3px 8px;
+  display: inline-block;
+}
+
+.status-chip.pending {
+  background: var(--color-warning-bg);
+  color: var(--color-warning-text);
+}
+
+.status-chip.approved {
+  background: var(--color-success-bg);
+  color: var(--color-success-text);
+}
+
+.status-chip.rejected {
+  background: var(--color-danger-bg);
+  color: var(--color-danger-text);
+}
+
+.admin-decision-btns {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  justify-content: flex-end;
+}
+
+.btn-approve,
+.btn-reject {
+  min-width: 1.95rem;
+  height: 1.95rem;
+  padding: 0 0.5rem;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.25rem;
+  border: none;
+  font-family: inherit;
+  font-size: 0.72rem;
+  font-weight: 600;
+}
+
+.btn-approve {
+  background-color: var(--color-success);
+  color: var(--color-white);
+}
+
+.btn-reject {
+  background-color: var(--color-danger);
+  color: var(--color-white);
+}
+
+/* ---------- 6. Join Directory Modal ---------- */
+.drive-modal {
+  position: fixed;
+  inset: 0;
+  background-color: rgba(14, 22, 33, 0.84);
+  backdrop-filter: blur(8px);
+  z-index: var(--z-modal);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: var(--spacing-md);
+}
+
+.drive-modal-card {
+  background-color: var(--color-primary);
+  color: var(--color-text-lightest);
+  width: 100%;
+  max-width: 34rem;
+  max-height: 90vh;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  padding: clamp(1.5rem, 4vw, 2.6rem);
+  border: 1px solid rgba(255, 255, 255, 0.14);
+  box-shadow: 0 24px 60px rgba(0, 0, 0, 0.45);
+}
+
+.modal-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 1rem;
+  margin-bottom: 1.5rem;
+}
+
+.modal-eyebrow {
+  display: block;
+  font-size: 0.68rem;
+  color: var(--color-secondary);
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  margin-bottom: 0.2rem;
+}
+
+.modal-title {
+  font-family: var(--font-display);
+  font-size: 1.75rem;
+  text-transform: uppercase;
+  color: var(--color-text-lightest);
+}
+
+.modal-close {
+  background: none;
+  border: none;
+  color: var(--color-text-light);
+  font-size: 1.85rem;
+  line-height: 1;
+  padding: 0 0.25rem;
+}
+
+.modal-close:hover {
+  color: var(--color-secondary);
+}
+
+.modal-form-body {
+  display: flex;
+  flex-direction: column;
+  gap: 1.05rem;
+}
+
+.form-group-item {
+  display: flex;
+  flex-direction: column;
+  gap: 0.35rem;
+}
+
+.form-group-item label {
+  font-size: 0.7rem;
+  color: var(--color-text-light);
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+}
+
+.drive-styled-input {
+  background-color: rgba(0, 0, 0, 0.28);
+  border: 1px solid rgba(255, 255, 255, 0.16);
+  color: var(--color-text-lightest);
+  padding: 0.7rem 0.85rem;
+  font-family: inherit;
+  font-size: var(--font-size-sm);
+  outline: none;
+  transition: border-color var(--transition-fast);
+}
+
+.drive-styled-input:focus {
+  border-color: var(--color-secondary);
+}
+
+.form-row-dual {
+  display: grid;
+  grid-template-columns: 1fr 2fr;
+  gap: 0.85rem;
+}
+
+.form-hint {
+  font-size: 0.68rem;
+  color: var(--color-text-tertiary);
+}
+
+.auth-error-box {
+  background-color: rgba(239, 68, 68, 0.15);
+  border: 1px solid var(--color-danger);
+  color: #fecaca;
+  padding: 0.65rem 0.85rem;
+  font-size: var(--font-size-xs);
+  line-height: 1.5;
+}
+
+.modal-footer-actions {
+  display: flex;
+  justify-content: flex-end;
+  gap: 0.75rem;
+  margin-top: 0.6rem;
+}
+
+.register-success-state {
+  text-align: center;
+  padding: 1.5rem 0 0.5rem;
+}
+
+.success-icon-badge {
+  width: 3.2rem;
+  height: 3.2rem;
+  background-color: rgba(16, 185, 129, 0.16);
+  border: 1px solid var(--color-success);
+  color: var(--color-success);
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 1.8rem;
+  margin: 0 auto 1rem;
+}
+
+.register-success-state h4 {
+  font-family: var(--font-display);
+  font-size: 1.45rem;
+  text-transform: uppercase;
+  color: var(--color-text-lightest);
+}
+
+.register-success-state p {
+  color: var(--color-text-light);
+  font-size: var(--font-size-xs);
+  margin: 0.65rem auto 1.5rem;
+  line-height: 1.65;
+  max-width: 24rem;
+}
+
+/* ---------- 7. Responsive ---------- */
+@media (max-width: 960px) {
+  .alumni-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .admin-stats-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (max-width: 768px) {
+  .alumni-showcase .container {
+    height: auto;
+    min-height: auto;
+    padding: 1rem var(--container-padding) 2rem;
+    align-items: stretch;
+    justify-content: flex-start;
+    gap: 1.35rem;
+  }
+
+  .alumni-hero-center {
+    margin: 1rem 0 0.25rem;
+    align-items: flex-start;
+    text-align: left;
+  }
+
+  .alumni-showcase .big-name {
+    font-size: clamp(2.8rem, 13vw, 4.2rem);
+    text-align: left;
+  }
+
+  .alumni-hero-desc {
+    font-size: 0.9rem;
+    margin-top: 0.85rem;
+  }
+
+  .alumni-hero-actions {
+    width: 100%;
+    justify-content: flex-start;
+  }
+
+  .scroll-indicator {
+    display: none;
+  }
+
+  .alumni-showcase .bottom-section {
+    padding-top: 0.85rem;
+    border-top: 1px solid rgba(212, 217, 225, 0.12);
+  }
+
+  .alumni-filter-wrap {
+    padding: 1.1rem;
+  }
+
+  .results-meta-right {
+    width: 100%;
+    margin-left: 0;
+    justify-content: space-between;
+  }
+
+  .btn-admin-nav {
+    width: 100%;
+    justify-content: center;
+    margin-top: 0.35rem;
+  }
+}
+
+@media (max-width: 640px) {
+  .alumni-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .form-row-dual {
+    grid-template-columns: 1fr;
+  }
+
+  .modal-footer-actions {
+    flex-direction: column-reverse;
+  }
+
+  .modal-footer-actions .btn {
+    width: 100%;
+  }
+}

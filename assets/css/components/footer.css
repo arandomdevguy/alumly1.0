@@ -1,12 +1,13 @@
 /* ==========================================================================
-   ALUMLY — Colophon Footer (Shared by Home & Drive)
+   ALUMLY — Colophon Footer (Shared by Home, Drive & Alumni)
+   Always visible by default; optional progressive reveal when below fold.
    ========================================================================== */
 
 .site-footer {
   position: relative;
   background-color: var(--color-primary);
   color: var(--color-text-lightest);
-  border-top: 1px solid rgba(212, 217, 225, 0.08);
+  border-top: 1px solid rgba(212, 217, 225, 0.12);
   overflow: hidden;
   isolation: isolate;
 }
@@ -19,8 +20,8 @@
     -28deg,
     transparent 0,
     transparent 48px,
-    rgba(255, 255, 255, 0.012) 48px,
-    rgba(255, 255, 255, 0.012) 96px
+    rgba(255, 255, 255, 0.014) 48px,
+    rgba(255, 255, 255, 0.014) 96px
   );
   pointer-events: none;
   z-index: 0;
@@ -31,11 +32,43 @@
   z-index: 1;
   max-width: var(--container-max-width);
   margin: 0 auto;
-  padding: clamp(2.5rem, 5vh, 3.5rem) var(--container-padding)
-    clamp(1.5rem, 3vh, 2rem);
+  padding: clamp(2.75rem, 5vh, 3.75rem) var(--container-padding)
+    clamp(1.75rem, 3vh, 2.25rem);
   display: flex;
   flex-direction: column;
-  gap: clamp(1.15rem, 2.5vh, 1.75rem);
+  gap: clamp(1.2rem, 2.5vh, 1.8rem);
+}
+
+/* Progressive reveal only when explicitly armed below the fold */
+.site-footer.is-reveal-pending .site-footer__meta,
+.site-footer.is-reveal-pending .site-footer__stamp,
+.site-footer.is-reveal-pending .site-footer__nav,
+.site-footer.is-reveal-pending .site-footer__base {
+  opacity: 0;
+  transform: translateY(18px);
+}
+
+.site-footer .site-footer__meta,
+.site-footer .site-footer__stamp,
+.site-footer .site-footer__nav,
+.site-footer .site-footer__base {
+  opacity: 1;
+  transform: translateY(0);
+  transition:
+    opacity 0.55s var(--ease-out),
+    transform 0.55s var(--ease-out);
+}
+
+.site-footer.is-revealed .site-footer__stamp {
+  transition-delay: 0.07s;
+}
+
+.site-footer.is-revealed .site-footer__nav {
+  transition-delay: 0.14s;
+}
+
+.site-footer.is-revealed .site-footer__base {
+  transition-delay: 0.2s;
 }
 
 .site-footer__meta {
@@ -48,11 +81,11 @@
 
 .site-footer__eyebrow,
 .site-footer__place {
-  font-size: 0.72rem;
+  font-size: 0.74rem;
   font-weight: var(--font-weight-medium);
   letter-spacing: 0.14em;
   text-transform: lowercase;
-  color: var(--color-text-tertiary);
+  color: #b8c2ce;
 }
 
 .site-footer__place {
@@ -62,7 +95,7 @@
 }
 
 .site-footer__place i {
-  font-size: 0.9rem;
+  font-size: 0.92rem;
   color: var(--color-secondary);
 }
 
@@ -77,44 +110,44 @@
   align-items: center;
   gap: 0.2em;
   font-family: var(--font-display);
-  font-size: clamp(1.85rem, 4.5vw, 2.75rem);
+  font-size: clamp(1.9rem, 4.5vw, 2.85rem);
   font-weight: 700;
   line-height: 0.95;
   letter-spacing: 0.04em;
   text-transform: uppercase;
-  color: var(--color-text-light);
+  color: var(--color-text-lightest);
 }
 
 .site-footer__leaiiba {
   height: 0.62em;
-  opacity: 0.6;
+  opacity: 0.72;
   margin-left: 0.1em;
 }
 
 .site-footer__line {
   font-size: 0.78rem;
   font-weight: var(--font-weight-normal);
-  letter-spacing: 0.1em;
+  letter-spacing: 0.12em;
   text-transform: uppercase;
-  color: var(--color-text-tertiary);
+  color: #b8c2ce;
   line-height: 1.4;
 }
 
 .site-footer__nav {
   display: flex;
   flex-wrap: wrap;
-  gap: 0.35rem 1.5rem;
-  padding-top: 1rem;
-  border-top: 1px solid rgba(212, 217, 225, 0.1);
+  gap: 0.4rem 1.6rem;
+  padding-top: 1.05rem;
+  border-top: 1px solid rgba(212, 217, 225, 0.14);
 }
 
 .site-footer__nav a,
 .site-footer__social a {
-  font-size: 0.72rem;
+  font-size: 0.74rem;
   font-weight: var(--font-weight-medium);
   letter-spacing: 0.12em;
   text-transform: uppercase;
-  color: var(--color-text-tertiary);
+  color: #c7d0db;
   transition: color var(--transition-normal);
 }
 
@@ -138,8 +171,8 @@
 }
 
 .site-footer__credit {
-  font-size: 0.72rem;
-  color: var(--color-text-muted);
+  font-size: 0.74rem;
+  color: #9aa5b4;
   letter-spacing: 0.04em;
 }
 
@@ -159,7 +192,7 @@
     display: inline-flex;
     align-items: center;
     min-height: 2.75rem;
-    border-bottom: 1px solid rgba(212, 217, 225, 0.08);
+    border-bottom: 1px solid rgba(212, 217, 225, 0.1);
   }
 
   .site-footer__base {

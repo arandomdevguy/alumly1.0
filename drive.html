@@ -78,6 +78,9 @@
                 >
               </li>
               <li class="nav-link getHover">
+                <a href="alumni.html" @click="mobileNavOpen = false">Alumni</a>
+              </li>
+              <li class="nav-link getHover">
                 <a href="#contact" @click="mobileNavOpen = false">Contact</a>
               </li>
               <li class="nav-link getHover" x-show="currentUser" x-cloak>
@@ -162,9 +165,9 @@
                             Panel Admin
                           </span>
                           <span
-                            x-show="pendingCount > 0"
+                            x-show="totalPendingCount > 0"
                             class="pending-bubble"
-                            x-text="pendingCount"
+                            x-text="totalPendingCount"
                           ></span>
                         </button>
                       </template>
@@ -598,7 +601,7 @@
         </div>
       </section>
 
-      <!-- SECTION 2 : ADMIN PANEL -->
+      <!-- SECTION 2 : ADMIN PANEL (Drive + Annuaire Alumni) -->
       <section
         class="admin-panel-section"
         x-show="currentView === 'admin'"
@@ -608,7 +611,10 @@
           <div class="admin-header-row">
             <div>
               <span class="admin-eyebrow">LYMED ADMINISTRATION</span>
-              <h2 class="admin-main-title">Validation des inscriptions</h2>
+              <h2
+                class="admin-main-title"
+                x-text="adminTab === 'drive' ? 'Inscriptions Drive' : 'Annuaire Alumni'"
+              ></h2>
             </div>
             <button
               type="button"
@@ -620,123 +626,277 @@
             </button>
           </div>
 
-          <div class="admin-stats-grid">
-            <div class="admin-stat-card">
-              <span class="stat-lbl">Demandes en attente</span>
-              <h3 class="stat-val pending-text" x-text="pendingCount"></h3>
+          <div class="admin-tabs" role="tablist" aria-label="Sections d'administration">
+            <button
+              type="button"
+              role="tab"
+              :aria-selected="adminTab === 'drive'"
+              @click="adminTab = 'drive'"
+              class="admin-tab-btn getHover"
+              :class="adminTab === 'drive' ? 'active' : ''"
+            >
+              <i class="bx bx-user-check" aria-hidden="true"></i>
+              <span>Inscriptions Drive</span>
+              <span x-show="pendingCount > 0" class="pending-bubble" x-text="pendingCount"></span>
+            </button>
+
+            <button
+              type="button"
+              role="tab"
+              :aria-selected="adminTab === 'alumni'"
+              @click="adminTab = 'alumni'; loadAlumniRequests();"
+              class="admin-tab-btn getHover"
+              :class="adminTab === 'alumni' ? 'active' : ''"
+            >
+              <i class="bx bx-group" aria-hidden="true"></i>
+              <span>Annuaire Alumni</span>
+              <span x-show="alumniPendingCount > 0" class="pending-bubble" x-text="alumniPendingCount"></span>
+            </button>
+          </div>
+
+          <!-- TAB 1 : INSCRIPTIONS DRIVE -->
+          <div x-show="adminTab === 'drive'">
+            <div class="admin-stats-grid">
+              <div class="admin-stat-card">
+                <span class="stat-lbl">Demandes en attente</span>
+                <h3 class="stat-val pending-text" x-text="pendingCount"></h3>
+              </div>
+              <div class="admin-stat-card">
+                <span class="stat-lbl">Comptes approuvés</span>
+                <h3
+                  class="stat-val approved-text"
+                  x-text="registrationRequests.filter(r => r.status === 'approved').length"
+                ></h3>
+              </div>
+              <div class="admin-stat-card">
+                <span class="stat-lbl">Demandes refusées</span>
+                <h3
+                  class="stat-val"
+                  x-text="registrationRequests.filter(r => r.status === 'rejected').length"
+                ></h3>
+              </div>
             </div>
-            <div class="admin-stat-card">
-              <span class="stat-lbl">Comptes approuvés</span>
-              <h3
-                class="stat-val approved-text"
-                x-text="registrationRequests.filter(r => r.status === 'approved').length"
-              ></h3>
-            </div>
-            <div class="admin-stat-card">
-              <span class="stat-lbl">Demandes refusées</span>
-              <h3
-                class="stat-val"
-                x-text="registrationRequests.filter(r => r.status === 'rejected').length"
-              ></h3>
+
+            <div class="table-container admin-table-wrap">
+              <table class="drive-table">
+                <thead>
+                  <tr>
+                    <th>Élève</th>
+                    <th>Filière & Promo</th>
+                    <th>Date</th>
+                    <th>Certificat</th>
+                    <th>Statut</th>
+                    <th class="text-right">Décision</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <template x-if="registrationRequests.length === 0">
+                    <tr>
+                      <td colspan="6" style="text-align: center; padding: 2.5rem;">
+                        Aucune demande d'inscription pour le moment.
+                      </td>
+                    </tr>
+                  </template>
+
+                  <template x-for="req in registrationRequests" :key="req.id">
+                    <tr>
+                      <td>
+                        <strong class="table-title" x-text="req.full_name"></strong>
+                        <span class="table-sub" x-text="req.email"></span>
+                      </td>
+                      <td>
+                        <span x-text="req.filiere"></span>
+                        <span
+                          class="table-sub"
+                          x-text="'Promo ' + req.promo"
+                        ></span>
+                      </td>
+                      <td
+                        x-text="new Date(req.created_at).toLocaleDateString('fr-FR')"
+                      ></td>
+                      <td>
+                        <button
+                          type="button"
+                          @click="previewProof(req)"
+                          class="btn-view-proof getHover"
+                        >
+                          <i class="bx bx-file" aria-hidden="true"></i> Voir
+                        </button>
+                      </td>
+                      <td>
+                        <span
+                          class="status-chip"
+                          :class="req.status"
+                          x-text="getStatusLabel(req.status)"
+                        ></span>
+                      </td>
+                      <td class="text-right">
+                        <div
+                          class="admin-decision-btns"
+                          x-show="req.status === 'pending'"
+                        >
+                          <button
+                            type="button"
+                            @click="approveRequest(req)"
+                            class="btn-approve getHover"
+                            :disabled="isLoading"
+                            :title="confirmingRequestId === req.id ? 'Cliquer pour confirmer la création' : 'Valider le compte'"
+                          >
+                            <i class="bx bx-check" aria-hidden="true"></i>
+                            <span x-show="confirmingRequestId === req.id">Confirmer</span>
+                          </button>
+                          <button
+                            type="button"
+                            x-show="confirmingRequestId === req.id"
+                            @click="confirmingRequestId = null"
+                            class="btn-view-proof getHover"
+                          >
+                            Annuler
+                          </button>
+                          <button
+                            type="button"
+                            x-show="confirmingRequestId !== req.id"
+                            @click="rejectRequest(req)"
+                            class="btn-reject getHover"
+                            title="Refuser la demande"
+                          >
+                            <i class="bx bx-x" aria-hidden="true"></i>
+                          </button>
+                        </div>
+                        <span
+                          x-show="req.status !== 'pending'"
+                          class="treated-text"
+                          >Traité</span
+                        >
+                      </td>
+                    </tr>
+                  </template>
+                </tbody>
+              </table>
             </div>
           </div>
 
-          <div class="table-container admin-table-wrap">
-            <table class="drive-table">
-              <thead>
-                <tr>
-                  <th>Élève</th>
-                  <th>Filière & Promo</th>
-                  <th>Date</th>
-                  <th>Certificat</th>
-                  <th>Statut</th>
-                  <th class="text-right">Décision</th>
-                </tr>
-              </thead>
-              <tbody>
-                <template x-if="registrationRequests.length === 0">
-                  <tr>
-                    <td colspan="6" style="text-align: center; padding: 2.5rem;">
-                      Aucune demande d'inscription pour le moment.
-                    </td>
-                  </tr>
-                </template>
+          <!-- TAB 2 : ANNUAIRE ALUMNI -->
+          <div x-show="adminTab === 'alumni'" x-cloak>
+            <div class="admin-stats-grid">
+              <div class="admin-stat-card">
+                <span class="stat-lbl">Demandes en attente</span>
+                <h3 class="stat-val pending-text" x-text="alumniPendingCount"></h3>
+              </div>
+              <div class="admin-stat-card">
+                <span class="stat-lbl">Alumnis publiés</span>
+                <h3
+                  class="stat-val approved-text"
+                  x-text="alumniRequests.filter(r => r.status === 'approved').length"
+                ></h3>
+              </div>
+              <div class="admin-stat-card">
+                <span class="stat-lbl">Demandes refusées</span>
+                <h3
+                  class="stat-val"
+                  x-text="alumniRequests.filter(r => r.status === 'rejected').length"
+                ></h3>
+              </div>
+            </div>
 
-                <template x-for="req in registrationRequests" :key="req.id">
+            <div class="table-container admin-table-wrap">
+              <table class="drive-table">
+                <thead>
                   <tr>
-                    <td>
-                      <strong class="table-title" x-text="req.full_name"></strong>
-                      <span class="table-sub" x-text="req.email"></span>
-                    </td>
-                    <td>
-                      <span x-text="req.filiere"></span>
-                      <span
-                        class="table-sub"
-                        x-text="'Promo ' + req.promo"
-                      ></span>
-                    </td>
-                    <td
-                      x-text="new Date(req.created_at).toLocaleDateString('fr-FR')"
-                    ></td>
-                    <td>
-                      <button
-                        type="button"
-                        @click="previewProof(req)"
-                        class="btn-view-proof getHover"
-                      >
-                        <i class="bx bx-file" aria-hidden="true"></i> Voir
-                      </button>
-                    </td>
-                    <td>
-                      <span
-                        class="status-chip"
-                        :class="req.status"
-                        x-text="getStatusLabel(req.status)"
-                      ></span>
-                    </td>
-                    <td class="text-right">
-                      <div
-                        class="admin-decision-btns"
-                        x-show="req.status === 'pending'"
-                      >
-                        <button
-                          type="button"
-                          @click="approveRequest(req)"
-                          class="btn-approve getHover"
-                          :disabled="isLoading"
-                          :title="confirmingRequestId === req.id ? 'Cliquer pour confirmer la création' : 'Valider le compte'"
-                        >
-                          <i class="bx bx-check" aria-hidden="true"></i>
-                          <span x-show="confirmingRequestId === req.id">Confirmer</span>
-                        </button>
-                        <button
-                          type="button"
-                          x-show="confirmingRequestId === req.id"
-                          @click="confirmingRequestId = null"
+                    <th>Nom</th>
+                    <th>Promo</th>
+                    <th>École intégrée</th>
+                    <th>LinkedIn</th>
+                    <th>Statut</th>
+                    <th class="text-right">Décision</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <template x-if="alumniRequests.length === 0">
+                    <tr>
+                      <td colspan="6" style="text-align: center; padding: 2.5rem;">
+                        Aucune demande d'adhésion à l'annuaire pour le moment.
+                      </td>
+                    </tr>
+                  </template>
+
+                  <template x-for="req in alumniRequests" :key="req.id">
+                    <tr>
+                      <td>
+                        <strong class="table-title" x-text="req.full_name"></strong>
+                        <span
+                          class="table-sub"
+                          x-text="new Date(req.created_at).toLocaleDateString('fr-FR')"
+                        ></span>
+                      </td>
+                      <td x-text="'Promo ' + req.promo"></td>
+                      <td x-text="req.school"></td>
+                      <td>
+                        <a
+                          :href="req.linkedin_url"
+                          target="_blank"
+                          rel="noopener noreferrer"
                           class="btn-view-proof getHover"
                         >
-                          Annuler
-                        </button>
-                        <button
-                          type="button"
-                          x-show="confirmingRequestId !== req.id"
-                          @click="rejectRequest(req)"
-                          class="btn-reject getHover"
-                          title="Refuser la demande"
-                        >
-                          <i class="bx bx-x" aria-hidden="true"></i>
-                        </button>
-                      </div>
-                      <span
-                        x-show="req.status !== 'pending'"
-                        class="treated-text"
-                        >Traité</span
-                      >
-                    </td>
-                  </tr>
-                </template>
-              </tbody>
-            </table>
+                          <i class="bx bxl-linkedin" aria-hidden="true"></i>
+                          Vérifier
+                        </a>
+                      </td>
+                      <td>
+                        <span
+                          class="status-chip"
+                          :class="req.status"
+                          x-text="getStatusLabel(req.status)"
+                        ></span>
+                      </td>
+                      <td class="text-right">
+                        <div class="admin-decision-btns">
+                          <template x-if="req.status === 'pending'">
+                            <div class="admin-decision-btns">
+                              <button
+                                type="button"
+                                @click="updateAlumniStatus(req, 'approved')"
+                                class="btn-approve getHover"
+                                title="Valider et publier dans l'annuaire"
+                              >
+                                <i class="bx bx-check" aria-hidden="true"></i>
+                              </button>
+                              <button
+                                type="button"
+                                @click="updateAlumniStatus(req, 'rejected')"
+                                class="btn-reject getHover"
+                                title="Refuser la demande"
+                              >
+                                <i class="bx bx-x" aria-hidden="true"></i>
+                              </button>
+                            </div>
+                          </template>
+
+                          <template x-if="req.status !== 'pending'">
+                            <div class="admin-decision-btns">
+                              <button
+                                type="button"
+                                @click="deleteAlumniRequest(req)"
+                                class="btn-view-proof getHover"
+                                x-text="confirmingAlumniDeleteId === req.id ? 'Confirmer' : 'Supprimer'"
+                              ></button>
+                              <button
+                                type="button"
+                                x-show="confirmingAlumniDeleteId === req.id"
+                                @click="confirmingAlumniDeleteId = null"
+                                class="btn-view-proof getHover"
+                              >
+                                Annuler
+                              </button>
+                            </div>
+                          </template>
+                        </div>
+                      </td>
+                    </tr>
+                  </template>
+                </tbody>
+              </table>
+            </div>
           </div>
         </div>
       </section>
@@ -1232,6 +1392,7 @@
           <a href="index.html#about" class="getHover">About</a>
           <a href="index.html#mission" class="getHover">Mission</a>
           <a href="index.html#board" class="getHover">Board</a>
+          <a href="alumni.html" class="getHover">Alumni</a>
           <a href="#assets-archive" class="getHover">Archive</a>
           <a href="#contact" class="getHover">Contact</a>
         </nav>

@@ -1,38 +1,59 @@
 /* ==========================================================================
-   ALUMLY — Shared Footer Reveal Animation (once: true)
+   ALUMLY — Bulletproof Footer Reveal (Zero-Risk Visibility)
    ========================================================================== */
 
 window.initAlumlyFooterAnimation = function initAlumlyFooterAnimation() {
-  if (typeof gsap === "undefined" || typeof ScrollTrigger === "undefined") {
-    return;
-  }
-  const prefersReduced = window.matchMedia(
-    "(prefers-reduced-motion: reduce)"
-  ).matches;
-  if (prefersReduced) return;
-
-  gsap.registerPlugin(ScrollTrigger);
-
   const footer = document.querySelector(".site-footer");
   if (!footer) return;
 
-  gsap
-    .timeline({
-      defaults: { ease: "power2.out" },
-      scrollTrigger: {
-        trigger: footer,
-        start: "top 88%",
-        once: true,
-        invalidateOnRefresh: true,
-      },
-    })
-    .from(".site-footer__meta", { opacity: 0, y: 22, duration: 0.45 })
-    .from(".site-footer__brand", { opacity: 0, y: 34, duration: 0.6 }, 0.08)
-    .from(".site-footer__line", { opacity: 0, y: 18, duration: 0.45 }, 0.22)
-    .from(
-      ".site-footer__nav a",
-      { opacity: 0, y: 14, stagger: 0.05, duration: 0.4 },
-      0.28
-    )
-    .from(".site-footer__base", { opacity: 0, y: 14, duration: 0.45 }, 0.4);
+  const prefersReduced = window.matchMedia(
+    "(prefers-reduced-motion: reduce)"
+  ).matches;
+
+  if (prefersReduced || typeof IntersectionObserver === "undefined") {
+    footer.classList.remove("is-reveal-pending");
+    footer.classList.add("is-revealed");
+    return;
+  }
+
+  const reveal = () => {
+    footer.classList.remove("is-reveal-pending");
+    footer.classList.add("is-revealed");
+  };
+
+  // Only arm the fade-in if the footer is genuinely below the fold right now
+  const rect = footer.getBoundingClientRect();
+  if (rect.top <= window.innerHeight + 40) {
+    reveal();
+    return;
+  }
+
+  footer.classList.add("is-reveal-pending");
+
+  const observer = new IntersectionObserver(
+    (entries) => {
+      if (entries.some((entry) => entry.isIntersecting)) {
+        reveal();
+        observer.disconnect();
+      }
+    },
+    { threshold: 0.01, rootMargin: "0px 0px 80px 0px" }
+  );
+
+  observer.observe(footer);
+
+  // Extra failsafe if user hits bottom of page after dynamic content resize
+  const onScrollCheck = () => {
+    const r = footer.getBoundingClientRect();
+    const nearBottom =
+      window.innerHeight + window.scrollY >=
+      document.documentElement.scrollHeight - 80;
+    if (r.top <= window.innerHeight + 60 || nearBottom) {
+      reveal();
+      observer.disconnect();
+      window.removeEventListener("scroll", onScrollCheck);
+    }
+  };
+
+  window.addEventListener("scroll", onScrollCheck, { passive: true });
 };
