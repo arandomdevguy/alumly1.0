@@ -7,7 +7,8 @@
   position: relative;
   background-color: var(--color-primary);
   width: 100%;
-  overflow: hidden;
+  overflow: visible;
+  z-index: 30;
   isolation: isolate;
 }
 
@@ -236,6 +237,10 @@
 .alumni-search-box {
   display: flex;
   align-items: center;
+  gap: 0.65rem;
+  width: 100%;
+  min-width: 0;
+  overflow: hidden;
   background-color: var(--color-bg);
   border: 1px solid transparent;
   padding: 0.78rem 1.1rem;
@@ -250,32 +255,42 @@
 }
 
 .alumni-search-box i {
+  flex-shrink: 0;
   font-size: 1.25rem;
   color: var(--color-text-secondary);
-  margin-right: 0.75rem;
 }
 
 .alumni-search-box input {
-  flex: 1;
+  flex: 1 1 0%;
+  min-width: 0;
+  width: 100%;
   border: none;
   outline: none;
+  overflow: hidden;
+  text-overflow: ellipsis;
   font-family: inherit;
   font-size: var(--font-size-base);
   color: var(--color-primary);
   background: transparent;
 }
 
+.alumni-search-box input::placeholder {
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
 .search-clear-btn {
+  flex-shrink: 0;
   background: transparent;
   border: none;
   color: var(--color-text-secondary);
   font-size: 1.15rem;
   display: inline-flex;
   align-items: center;
-  margin-right: 0.5rem;
 }
 
 .search-cmd {
+  flex-shrink: 0;
   font-size: 0.7rem;
   color: var(--color-text-muted);
   background: var(--color-white);
@@ -983,6 +998,18 @@
 
   .alumni-filter-wrap {
     padding: 1.1rem;
+  }
+
+  .alumni-search-box {
+    padding: 0.68rem 0.85rem;
+  }
+
+  .alumni-search-box input {
+    font-size: 0.95rem;
+  }
+
+  .search-cmd {
+    display: none;
   }
 
   .results-meta-right {
